@@ -1,0 +1,766 @@
+TOWARD ROTA'S BASIS CONJECTURE — archival text extraction, version 0.2
+
+Source: Toward_Rotas_Basis_Conjecture_Living_Manuscript_v0.2.docx
+This is the recovered manuscript text, not the original DOCX file. Page markers, figure captions and bibliography are retained. The extraction may misplace mathematical symbols and table cells; use the edited web chapters for mathematical reading. Embedded figure images are not included.
+
+<PARSED TEXT FOR PAGE: 1 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 1
+LIVING RESEARCH MANUSCRIPT
+Toward Rota’s Basis Conjecture
+From Matchings and Min–Max Theorems to Matroid Exchange
+Salech Alhasov
+Version 0.2 · 26 July 2026
+A pedagogical and research manuscript assembled from our continuing study of
+graph theory, matching theory, matroids, and the structure of Rota’s Basis
+Conjecture.
+<PARSED TEXT FOR PAGE: 2 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 2
+Abstract
+Rota’s Basis Conjecture predicts that n bases of a rank-n matroid can be rearranged into n disjoint
+transversal bases. Its statement is short, but it joins several mathematical worlds: bipartite matching,
+augmenting paths, min–max theorems, linear independence, matroid intersection, Latin-square
+phenomena, and probabilistic packing. This manuscript develops those worlds in the order in which they
+become necessary. Hall’s theorem explains when local representatives exist; Kőnig’s and Menger’s
+theorems reveal the general augmentation-or-certificate principle; transversal matroids and gammoids
+convert these graph-theoretic ideas into independence systems; Rado’s theorem then gives the exact
+rank condition for a rainbow independent set. Against that foundation, the conjecture becomes a global
+compatibility problem: not finding one rainbow basis, but choosing all of them simultaneously. We
+prove the existence of one and two disjoint transversal bases, isolate the hierarchy of possible residual
+rank obstructions, and formulate a research programme centred on exchange graphs, tight-set
+uncrossing, and the third-basis problem.
+Keywords. Rota’s Basis Conjecture, matching, Hall’s theorem, Kőnig’s theorem, Menger’s theorem,
+matroid, Rado’s theorem, matroid intersection, transversal basis, rainbow basis.
+How to read this manuscript. Part I builds the graph-theoretic intuition. Part II translates that
+intuition into matroid language. Part III returns to Rota’s conjecture. The research sections are
+deliberately separated from established results so that conjectural ideas are never confused with
+proved facts.
+Contents and dependency map
+• Part I. Graphs, matchings, and min–max structure: definitions; Hall; Kőnig; Menger; max-flow/min￾cut.
+• Part II. Matroid theory as independence without coordinates: examples; exchange; rank; closure;
+duality; transversal matroids; gammoids; intersection; Rado.
+• Part III. Rota’s Basis Conjecture: history; formulations; visual model; elementary results;
+obstruction theory; present landscape; research programme.
+• Appendices: compact glossary, theorem-dependency guide, working conventions, version log, and
+references.
+graphs → augmenting paths → min–max certificates → matroids → Rado → Rota
+<PARSED TEXT FOR PAGE: 3 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 3
+PART I
+Graphs, Matchings, and Min–Max Structure
+The combinatorial language behind representatives, obstructions, and repair by
+augmentation.
+<PARSED TEXT FOR PAGE: 4 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 4
+1. Graph theory: the necessary language
+1.1 Graphs and adjacency
+Definition 1.1 (graph). A finite simple graph is a pair G=(V,E), where V is a finite set of vertices and E is
+a set of two-element subsets of V. An element {u,v} of E is an edge; we say that u and v are adjacent.
+A graph forgets geometry and remembers only incidence: which objects are connected to which. This is
+exactly the level of abstraction needed in matching problems. People and jobs, rows and allowable
+representatives, or matroid elements and legal exchanges may all become vertices joined by edges
+encoding compatibility.
+Definition 1.2 (degree and neighbourhood). The degree deg(v) is the number of edges incident with
+v. The neighbourhood N(v) is the set of vertices adjacent to v. For S V, N(S) consists of vertices ⊆
+outside or on the opposite side of the relevant bipartition that have a neighbour in S.
+Lemma 1.3 (handshake lemma). For every finite graph, the sum of all vertex degrees equals twice the
+number of edges: Σ_{v V} deg(v)=2|E|. ∈
+Proof. Count incidences (v,e) with v an endpoint of e. Counting by vertices gives Σ deg(v). Counting by
+edges gives two incidences per edge, hence 2|E|. □
+1.2 Walks, trails, paths, and cycles
+Object What may repeat? Purpose
+Walk Vertices and edges may repeat. The most permissive notion of movement.
+Trail Vertices may repeat; edges do not. Useful when edge usage matters.
+Path No vertex repeats. The basic carrier of connectivity and augmentation.
+Cycle A closed path, except the first/last
+vertex agree.
+The basic local dependency pattern in graphic matroids.
+A graph is connected if every two vertices are joined by a path. Its maximal connected subgraphs are its
+connected components. A cut is a set of vertices or edges whose deletion destroys a desired connection.
+The tension between many disjoint paths and a small cut is the subject of Menger’s theorem.
+1.3 Trees and forests
+Definition 1.4. A forest is a graph with no cycle. A tree is a connected forest.
+<PARSED TEXT FOR PAGE: 5 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 5
+Theorem 1.5. For a finite graph T, the following are equivalent: (i) T is a tree; (ii) T is connected and
+has |V(T)|−1 edges; (iii) T has no cycle and has |V(T)|−1 edges; (iv) every two vertices are joined by a
+unique path.
+Proof. The central induction removes a leaf. Every finite tree with at least two vertices has a leaf: take
+a longest path; either endpoint has no neighbour outside the path, and no second neighbour on the
+path without creating a cycle. Removing a leaf preserves connectedness and acyclicity and removes
+exactly one edge. Induction yields |E|=|V|−1. Conversely, a connected graph with |V|−1 edges cannot
+contain a cycle, since deleting a cycle edge would keep it connected with fewer than |V|−1 edges,
+contradicting the same lower bound. Unique paths are equivalent to connectedness plus absence of
+cycles. □
+Why trees matter later. A spanning tree is a maximal independent set in the graphic matroid. Thus
+the familiar rule “adding one edge to a tree creates exactly one cycle” becomes the matroid
+statement that adding one element to a basis creates a unique fundamental circuit.
+1.4 Bipartite graphs
+Definition 1.6. A graph is bipartite if V can be partitioned as L R so that every edge has one endpoint ⊔
+in L and one in R. Equivalently, a graph is bipartite exactly when it contains no odd cycle.
+Bipartite graphs separate two types of objects. In the marriage metaphor, L is a set of people and R a set
+of acceptable partners. In a scheduling problem, L may be tasks and R time slots. In a representative
+problem, L indexes sets A₁,…,A and R contains candidate elements. ₘ
+2. Matchings, covers, and the first obstruction
+2.1 Matching and vertex cover
+Definition 2.1 (matching). A matching is a set of edges no two of which share an endpoint. A
+matching saturates a vertex if one of its edges is incident with that vertex. A maximum matching has
+the largest possible size; a maximal matching is merely one to which no edge can be added.
+Maximum implies maximal, but not conversely.
+Definition 2.2 (vertex cover). A vertex cover is a set C V meeting every edge. A minimum vertex ⊆
+cover has the smallest possible size.
+Every matching gives a lower bound on every vertex cover: a cover must meet each matched edge, and
+the matched edges are disjoint. Hence |M|≤|C|. In arbitrary graphs the inequality may be strict. Kőnig’s
+theorem says that bipartite graphs are exactly structured enough to force equality at optimum.
+<PARSED TEXT FOR PAGE: 6 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 6
+Figure 1. One graph simultaneously displays a maximum matching of size 3, a minimum vertex cover of size 3, and Hall’s
+obstruction |N(L)|=3<4.
+Worked example 2.3. In Figure 1, M={a1,c2,d3} is a matching of size 3. No matching can have size 4
+because the right side contains only three vertices. The set C={1,2,3} covers every edge, so the
+minimum cover has size at most 3. The general inequality |M|≤|C| forces both optima to equal 3.
+Vertex b remains unmatched.
+2.2 Alternating and augmenting paths
+Definition 2.4. Relative to a matching M, an alternating path alternates between edges outside M
+and edges in M. An augmenting path starts and ends at unmatched vertices.
+Lemma 2.5 (Berge’s augmenting-path criterion). A matching M is maximum if and only if there is no
+M-augmenting path.
+Proof. If P is augmenting, replace the matched edges of P by its unmatched edges. Because P begins
+and ends unmatched, it contains one more unmatched edge than matched edge; the symmetric
+difference M E(P) is therefore a matching of size |M|+1. △
+Conversely, let M be a larger matching. In the graph with edge set M M , every vertex has degree at ′ △ ′
+most two, so each component is an alternating path or an even alternating cycle. Since |M |>|M|, ′
+some path component contains one more M -edge than M-edge. Its endpoints are unmatched by M, ′
+so it is an M-augmenting path. □
+<PARSED TEXT FOR PAGE: 7 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 7
+The recurring mechanism. Start with a feasible object. Search for an alternating path that repairs it.
+If no such path exists, the set of reachable vertices becomes a certificate proving optimality or
+exposing the precise obstruction. Hall, Kőnig, max-flow/min-cut, and matroid intersection all follow
+this pattern.
+3. Hall’s Marriage Theorem
+3.1 Statement and deepest intuition
+Theorem 3.1 (Hall, bipartite form). Let G=(L R,E) be bipartite. There exists a matching saturating ⊔
+every vertex of L if and only if |N(S)|≥|S| for every subset S L. ⊆
+Equivalent formulation (systems of distinct representatives). Given sets A₁,…,A , write A(I) for the ₘ
+union of the sets Aᵢ indexed by I. One can choose distinct elements aᵢ Aᵢ for all i if and only if ∈
+|A(I)| ≥ |I| for every I⊆[m].
+Hall’s condition is a capacity test at every scale. Checking each person separately is insufficient: three
+people may each have two acceptable partners, yet all three may share the same two. Hall asks whether
+every coalition S collectively sees at least |S| resources. The violating set is a bottleneck certificate.
+deficiency(S) = |S| − |N(S)|
+A positive deficiency proves that at least deficiency(S) vertices of S must remain unmatched. The
+maximum deficiency over all S is therefore a quantitative measure of failure, not merely a yes/no
+obstruction.
+3.2 Proof by alternating reachability
+Proof. Necessity is immediate. If a matching saturates L, the distinct partners assigned to vertices of S
+all lie in N(S), so |N(S)|≥|S|.
+For sufficiency, take a maximum matching M. Suppose M fails to saturate L, and let U be the
+nonempty set of unmatched left vertices. Starting from U, follow alternating paths: from left to right
+use edges outside M; from right to left use edges in M. Let Z_L and Z_R be the reachable left and right
+vertices.
+No vertex of Z_R is unmatched, or the alternating path from U to it would be augmenting,
+contradicting the maximality of M. Every vertex of Z_R is therefore matched to a vertex of Z_L.
+Conversely, every reachable left vertex outside U is reached through its matched edge. Thus |Z_L|=|
+Z_R|+|U|>|Z_R|.
+<PARSED TEXT FOR PAGE: 8 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 8
+Moreover N(Z_L)=Z_R. Every edge from a reachable left vertex either is its matching edge, whose right
+endpoint is already reachable, or is an unmatched edge, along which reachability extends. Hence Hall’s
+inequality fails for S=Z_L: |N(Z_L)|=|Z_R|<|Z_L|. The contrapositive proves sufficiency. □
+Connection to Rota. Hall chooses one distinct representative from each set. Rota asks for one
+representative from each input basis in every output column, with the additional demand that the
+representatives be matroid-independent. Rado’s theorem replaces Hall’s cardinality |N(S)| by
+matroid rank r( Aᵢ). ⋃
+4. Kőnig’s theorem: equality of packing and covering
+Theorem 4.1 (Kőnig). In every bipartite graph, the maximum size ν(G) of a matching equals the
+minimum size τ(G) of a vertex cover.
+This is a prototypical min–max theorem. The matching is a packing: choose many mutually
+nonconflicting edges. The cover is a transversal or certificate: choose few vertices that hit every edge.
+Weak duality ν≤τ is obvious; the theorem says that in bipartite graphs no hidden integrality gap remains.
+4.1 Alternating-path proof
+Proof. Let M be a maximum matching. Begin at all unmatched vertices of L and form the alternating
+reachable sets Z_L and Z_R exactly as in Hall’s proof. Define C=(L\Z_L) Z_R. ∪
+The set C covers every edge. Indeed, an uncovered edge would join some l Z_L to r Z_R. If the edge ∈ ∉
+is outside M, reachability would pass from l to r. If it is in M, then r is the matched partner by which l is
+either reached or whose reachability is forced. Either way r Z_R, a contradiction. ∈
+Every l L\Z_L is matched, for an unmatched left vertex is a starting point and belongs to Z_L. Matched ∈
+edges split into two types: those whose left endpoint lies outside Z_L, counted by |L\Z_L|, and those
+whose right endpoint lies in Z_R, counted by |Z_R|. Therefore |C|=|L\Z_L|+|Z_R|=|M|.
+Since every cover has size at least every matching, this cover and matching are both optimal, and
+ν(G)=τ(G). □
+4.2 Hall as a corollary of Kőnig
+If Hall’s condition holds but no matching saturates L, Kőnig gives a vertex cover C of size less than |L|.
+Write A=C∩L and B=C∩R. Every neighbour of L\A must lie in B, so N(L\A) B. Hall yields |L\A|≤|B|, ⊆
+hence |L|≤|A|+|B|=|C|, a contradiction. Thus Hall and Kőnig are two faces of the same duality.
+<PARSED TEXT FOR PAGE: 9 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 9
+5. Menger’s theorem: paths versus separators
+5.1 Statements
+Theorem 5.1 (Menger, vertex form). Let s and t be distinct nonadjacent vertices of a finite graph. The
+maximum number of pairwise internally vertex-disjoint s–t paths equals the minimum number of
+vertices, excluding s and t, whose deletion separates s from t.
+Theorem 5.2 (Menger, edge form). For distinct vertices s and t, the maximum number of pairwise
+edge-disjoint s–t paths equals the minimum number of edges whose deletion separates s from t.
+Figure 2. Three disjoint paths are a packing; the three highlighted vertices form a separator of equal size.
+The theorem says that connectivity has an exact price. If k independent routes exist, any adversary must
+delete at least k internal vertices to destroy them. More surprisingly, if k+1 routes do not exist, there is
+always a specific set of at most k vertices explaining why.
+5.2 Proof from max-flow/min-cut
+Theorem 5.3 (integral max-flow/min-cut). In a directed network with integer capacities, the
+maximum value of an s–t flow equals the minimum capacity of an s–t cut, and an optimal flow may be
+chosen integral.
+Proof. For the edge form of Menger, replace every undirected edge by two opposite directed arcs of
+capacity 1. An integral flow of value k decomposes into k edge-disjoint s–t paths after directed cycles
+are removed. Conversely, k edge-disjoint paths carry a flow of value k. A cut of capacity k corresponds
+to k edges whose deletion blocks all s–t paths. Max-flow/min-cut gives equality.
+<PARSED TEXT FOR PAGE: 10 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 10
+For the vertex form, split every internal vertex v into v_in and v_out joined by an arc of capacity 1.
+Every original edge uv becomes arcs from u_out to v_in and from v_out to u_in with sufficiently large
+capacity. The source and target are not capacity-limited. An integral flow can use each internal vertex
+at most once, so value k is equivalent to k internally vertex-disjoint paths. Any finite minimum cut may
+be chosen among the capacity-1 splitting arcs and therefore corresponds to a vertex separator of the
+same size. □
+5.3 Applications and the min–max worldview
+• Network robustness: k disjoint routes are equivalent to surviving every deletion of fewer than k
+intermediate nodes.
+• Graph connectivity: a graph is k-vertex-connected precisely when every pair of vertices has k
+internally disjoint paths, with the standard endpoint qualifications.
+• Routing and communication: disjoint paths model independent channels; minimum cuts identify
+critical bottlenecks.
+• Matching theory: augmenting paths repair partial matchings, while alternating reachability
+produces covers or Hall obstructions.
+• Matroid theory: gammoids declare a set independent when it can be linked by vertex-disjoint
+paths to a target set. Menger supplies the rank certificates.
+Deep intuition behind min–max theorems. A maximization problem asks for many compatible
+objects. A minimization problem asks for a small obstruction meeting or blocking every such object.
+Weak duality is usually immediate: each packed object consumes a distinct unit of the obstruction.
+The hard theorem proves completeness of certificates—whenever augmentation stops, the
+reachable region exposes an obstruction whose size exactly matches the current packing.
+<PARSED TEXT FOR PAGE: 11 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 11
+6. The common engine: augmentation or certificate
+Problem Feasible packing Augmentation Certificate when augmentation fails
+Bipartite
+matching Disjoint edges Alternating augmenting
+path Hall-deficient set or minimum vertex cover
+Network flow Integral units of flow Residual s–t path Minimum cut
+Menger Disjoint s–t paths Reroute/augment paths Minimum separator
+Matroid
+intersection
+Common
+independent set Exchange-digraph path Rank-sum certificate
+Rota programme
+Disjoint rainbow
+bases
+Colour-preserving basis
+exchanges Residual tight rank sets
+The last row is not yet a theorem. It is the guiding analogy for our attack on Rota’s conjecture. The goal
+is to define an exchange graph rich enough that failure of augmentation yields exactly the tight-set
+structure required for a contradiction or a canonical residual configuration.
+<PARSED TEXT FOR PAGE: 12 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 12
+PART II
+Matroid Theory: Independence Without
+Coordinates
+The abstraction that unifies vectors, forests, matchings, and exchange.
+<PARSED TEXT FOR PAGE: 13 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 13
+7. Why matroids?
+Linear independence, acyclicity of edges, and matchability look different, yet they support the same
+basic logic: subsets of feasible sets remain feasible, and a smaller feasible set can be enlarged using
+something from a larger one. A matroid isolates precisely this logic. It keeps the exchange structure
+while discarding coordinates, geometry, and the accidental features of a particular representation.
+Definition 7.1 (independence axioms). A matroid is a pair M=(E, ), where E is a finite ground set and 𝓘
+𝓘⊆ ∅∈𝓘 ∈𝓘 ⊆ ∈𝓘 ∈𝓘 ∈ 2ᴱ satisfies: (I1) ; (I2) if J and I J, then I ; (I3) if I,J and |I|<|J|, then some e J\I
+makes I {e} . ∪ ∈𝓘
+Axiom (I3) is the augmentation axiom. It prevents maximal independent sets of different sizes and
+makes greedy construction meaningful. It is the abstract shadow of extending a linearly independent set
+toward a basis.
+7.1 Fundamental examples
+Matroid Ground set Independent sets Bases
+Uniform U_{r,n} n labelled elements All sets of size at most r All r-element sets
+Vector matroid Labelled vectors Linearly independent vector sets Vector-space bases drawn from the
+labels
+Graphic M(G) Edges of a graph G Forests
+Spanning forests; spanning trees when G
+is connected
+Partition Blocks E₁ E ⊔⋯⊔ ₘ Sets using at most cᵢ elements from block Eᵢ Capacity-saturating selections
+Transversal Left vertices of a bipartite
+graph Subsets matchable into the right side Maximum partial transversals
+Gammoid Vertices of a digraph Sets linkable by vertex-disjoint paths to
+targets
+Maximum linkable sets
+Example 7.2 (graphic matroid). Take a connected graph G. A set of edges is independent exactly
+when it contains no cycle. If F₁ and F₂ are forests with |F₁|<|F₂|, then F₂ has fewer connected
+components; some edge of F₂ joins two components of F₁ and can be added without creating a cycle.
+This proves the augmentation axiom.
+Example 7.3 (partition matroid). If E is partitioned into colour classes B(1),…,B(n), declare X
+independent when it uses at most one element of every colour. The bases are precisely the full
+rainbow selections containing one element from each row. Rota’s output columns must be
+independent both in this partition matroid and in the original matroid M.
+<PARSED TEXT FOR PAGE: 14 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 14
+8. Bases, circuits, rank, and closure
+8.1 Bases and exchange
+Definition 8.1. A basis is a maximal independent set.
+Proposition 8.2. All bases of a matroid have the same cardinality.
+Proof. If bases B₁ and B₂ satisfied |B₁|<|B₂|, augmentation would provide e B₂\B₁ with B₁ {e} ∈ ∪
+independent, contradicting the maximality of B₁. □
+Theorem 8.3 (basis exchange). If B₁ and B₂ are bases and x B₁\B₂, then some y B₂\B₁ makes (B₁− ∈ ∈
+{x}) {y} a basis. ∪
+Proof. The set B₁−{x} is independent and has size one less than B₂. By augmentation, some y B₂\(B₁− ∈
+{x}) can be added while preserving independence. Since x B₂, this y lies in B₂\B₁. The resulting ∉
+independent set has the full basis size and is therefore a basis. □
+8.2 Circuits and fundamental circuits
+Definition 8.4. A circuit is a minimal dependent set.
+Proposition 8.5 (fundamental circuit). If B is a basis and e B, then B {e} contains a unique circuit ∉ ∪
+C(B,e). Moreover, for x B, (B−{x}) {e} is a basis exactly when x C(B,e). ∈ ∪ ∈
+Proof. Because B is maximal independent, B {e} is dependent and contains a circuit. If it contained ∪
+two distinct circuits C₁ and C₂, both would contain e, since B itself is independent. Circuit elimination
+would produce a circuit contained in (C₁ C₂)−{e} B, impossible. Hence the circuit is unique. ∪ ⊆
+Removing x destroys the unique circuit exactly when x belongs to it. The remaining n-element set is
+then independent and therefore a basis; if x is outside the circuit, the circuit remains and the set is
+dependent. □
+Linear and graphic pictures. For vectors, C(B,e) records the basis vectors with nonzero coefficients in
+the unique expansion of e. For a spanning tree, adding e creates a unique cycle; that cycle is C(B,e).
+8.3 Rank and submodularity
+Definition 8.6. For X E, the rank r(X) is the maximum size of an independent subset of X. The rank of ⊆
+M is r(E).
+0 ≤ r(X) ≤ |X|, X⊆Y ⇒ r(X)≤r(Y)
+Theorem 8.7 (rank submodularity). For all X,Y E, r(X)+r(Y)≥r(X Y)+r(X∩Y). ⊆ ∪
+<PARSED TEXT FOR PAGE: 15 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 15
+Proof. Choose a basis I of X∩Y and extend it to a basis I J of X. Then extend I J to a basis I J K of ∪ ∪ ∪ ∪
+X Y. The set I K is independent and contained in Y after choosing the extension elements K from Y\X. ∪ ∪
+Thus r(Y)≥|I|+|K|. Since r(X)=|I|+|J|, r(X Y)=|I|+|J|+|K|, and r(X∩Y)=|I|, rearrangement gives the ∪
+inequality. □
+Submodularity is a discrete diminishing-returns law. It is also the algebra behind uncrossing: if two sets
+simultaneously attain tight rank bounds, their union and intersection are often forced to be tight as well.
+8.4 Closure, flats, and hyperplanes
+Definition 8.8. The closure of X is cl(X)={e E:r(X {e})=r(X)}. A flat is a set F with cl(F)=F. A hyperplane ∈ ∪
+is a flat of rank r(M)−1.
+Closure answers whether an element is already forced by X. In a vector matroid it is linear span. In a
+graphic matroid, an edge uv lies in cl(F) exactly when u and v are already connected in the forest F.
+Hyperplanes are maximal proper closed sets; in a vector space they are codimension-one subspaces.
+8.5 Restriction, contraction, and duality
+Definition 8.9. The restriction M|A keeps only elements of A and the independent subsets contained
+in A. Contraction M/A records the residual independence after A has been absorbed; its rank is
+r_{M/A}(X)=r_M(X A)−r_M(A). ∪
+Definition 8.10 (dual). The dual M* has the same ground set, and its bases are the complements of
+the bases of M.
+Duality turns spanning statements into independence statements, circuits into cocircuits, and
+hyperplanes into complements of cocircuits. It is the matroid analogue of exchanging cuts and cycles in a
+graph.
+9. The greedy theorem
+Theorem 9.1 (Rado–Edmonds greedy characterization). An independence system is a matroid if and
+only if, for every real weight function on E, the greedy algorithm that scans elements from highest to
+lowest weight and accepts an element whenever independence is preserved returns a maximum￾weight basis.
+Proof. Assume the exchange axiom. Let G={g₁,…,g_r} be the greedy basis in chosen order and let B be
+an optimal basis. Repeated basis exchange transforms B so that it contains g₁, then g₂, and so on.
+When gᵢ is inserted, an element not heavier than gᵢ can be removed, because greedy considered all
+heavier elements earlier. Total weight never decreases, so G is optimal.
+<PARSED TEXT FOR PAGE: 16 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 16
+Conversely, if augmentation fails for independent I,J with |I|<|J|, assign large equal weights to I,
+slightly smaller positive weights to J\I, and zero elsewhere. Greedy can become trapped at I, while
+extending toward J has larger total weight. Thus universal greedy correctness forces augmentation. □
+Conceptual meaning. Matroids are exactly the finite independence systems in which local greedy
+choices can always be repaired by exchange.
+10. Matching-derived matroids
+10.1 Transversal matroids
+Definition 10.1. Let G=(L R,E) be bipartite. A subset X L is independent if some matching saturates ⊔ ⊆
+X. These independent sets form the transversal matroid of G.
+Heredity is immediate by deleting matched edges. Augmentation follows from alternating-path analysis:
+if X and Y are matchable and |X|<|Y|, compare matchings saturating them; an alternating component
+begins at some vertex of Y\X and permits one element of Y\X to be added to X while retaining
+matchability.
+Rank formula 10.2. For X L, the transversal-matroid rank satisfies r(X)=min_{S X}(|X\S|+|N(S)|). ⊆ ⊆
+Equivalently, the number left unmatched in a maximum matching equals max_{S X}(|S|−|N(S)|). ⊆
+Hall’s theorem is exactly the statement r(X)=|X| if and only if every S X has |N(S)|≥|S|. ⊆
+10.2 Gammoids
+Definition 10.3. Fix a directed graph D and a target set T. A vertex set X is independent if there exist
+pairwise vertex-disjoint directed paths linking every vertex of X to distinct vertices of T.
+Menger’s theorem supplies the obstruction theory for gammoids: failure to link k starting vertices to the
+targets is certified by a separator of size less than k. Thus transversal matroids are governed by Hall-type
+neighbourhood inequalities, while gammoids are governed by Menger-type separator inequalities.
+Why these examples matter. The passage from Hall and Menger to transversal matroids and
+gammoids shows how graph min–max theorems create matroid rank functions. The same pattern
+suggests that a successful Rota exchange theory should produce a rank certificate whenever no
+colour-preserving augmentation exists.
+<PARSED TEXT FOR PAGE: 17 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 17
+11. Matroid intersection and Rado’s theorem
+11.1 Common independent sets
+Theorem 11.1 (matroid intersection min–max theorem). For matroids M₁ and M₂ on the same
+ground set E, the largest size of a set independent in both equals
+max{|I|: I∈𝓘 ∩𝓘 } = min_{X⊆E} [ r (X) + r (E\X) ]. ₁ ₂ ₁ ₂
+Weak duality is transparent. For any common independent I and any X E, the part I∩X has size at most ⊆
+r₁(X), and I\X has size at most r₂(E\X). Hence |I|≤r₁(X)+r₂(E\X). The theorem says some X makes this
+bound exact.
+11.2 Exchange-digraph proof architecture
+Proof. Let I be a common independent set. Build a directed exchange graph on E. For x I and y I, ∉ ∈
+encode by an arc the legal exchange I−{y}+{x} in M₁, with the opposite orientation for legal exchanges
+in M₂. Mark as sources the elements x that may be added directly in M₁ and as sinks those addable
+directly in M₂.
+An alternating directed path from a source to a sink yields, by the matroid multiple-exchange lemma, a
+symmetric-difference update producing a common independent set of size |I|+1. This is the matroid
+analogue of a matching augmenting path.
+If no augmenting path exists, take the set of vertices reachable from the sources. Closure properties
+implied by the absence of outgoing legal exchanges show that the reachable/nonreachable partition
+determines a set X with r₁(X)+r₂(E\X)=|I|. This is the dual certificate. Therefore either I augments or it
+already meets a rank-sum upper bound with equality. Repeating augmentation proves the theorem. □
+Status of this proof. The argument above isolates the essential mechanism. A fully formal proof
+expands the multiple-exchange lemma and the two closure calculations; those details belong
+naturally in a later technical appendix. The min–max statement itself will be used exactly and
+without approximation.
+11.3 Rado’s theorem
+Theorem 11.2 (Rado). Let A₁,…,A be subsets of a matroid M. There are representatives aᵢ Aᵢ such ₘ ∈
+that {a₁,…,a } is independent if and only if ₘ
+r(⋃_{i∈J} A ) ≥ |J| for every J⊆[m]. ᵢ
+Proof. Necessity: if independent representatives exist, then those indexed by J form an independent |
+J|-element subset of _{i J}Aᵢ, so its rank is at least |J|. ⋃ ∈
+<PARSED TEXT FOR PAGE: 18 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 18
+For sufficiency, replace each occurrence e Aᵢ by a labelled pair (i,e). Let M be the parallel extension ∈ ′
+of M in which a set of labelled occurrences is independent exactly when the underlying elements are
+distinct and independent in M. Let P be the partition matroid allowing at most one occurrence with
+each index i.
+A common independent set of size m in M and P is exactly an independent system of representatives. ′
+By matroid intersection, it is enough to show r_{M }(X)+r_P(Ω\X)≥m for every set X of occurrences. Let ′
+J be the indices whose entire block {i}×Aᵢ lies inside X. Then r_P(Ω\X)=m−|J|, while X contains all
+occurrences from the sets indexed by J, so r_{M }(X)≥r_M( _{i J}Aᵢ)≥|J|. The sum is at least m, and ′ ∈ ⋃
+the desired common independent set exists. □
+When M is the free matroid, rank is just cardinality and Rado reduces to Hall. Thus Rado is not merely
+analogous to Hall; it is Hall with “number of available distinct elements” replaced by “dimension of
+available freedom.”
+11.4 Matroid union and why it is not yet Rota
+Theorem 11.3 (matroid union). For matroids M₁,…,M_k on E, the maximum size of a set expressible as
+I₁ I_k with I_j independent in M_j equals ∪ ∪⋯
+min_{X⊆E} [ |E\X| + Σ_{j=1}^k r_j(X) ].
+Matroid union answers whether elements can be coloured so that each colour class is independent in
+one assigned matroid. Rota imposes two simultaneous independence systems on every colour class: the
+original matroid M and the partition matroid P. It is therefore best viewed as a colouring problem by
+common independent sets, or matroid-intersection colouring. The extra simultaneity is precisely where
+ordinary union theory stops.
+<PARSED TEXT FOR PAGE: 19 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 19
+PART III
+Rota’s Basis Conjecture
+The global rearrangement problem, its elementary structure, and our working
+research programme.
+<PARSED TEXT FOR PAGE: 20 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 20
+12. Historical origin and mathematical setting
+Rota’s Basis Conjecture was posed by Gian-Carlo Rota in 1989 and appeared in print as Conjecture 4 in
+the 1994 paper of Rosa Huang and Gian-Carlo Rota on Latin squares and straightening coefficients [2].
+The problem asks for a global rearrangement of several local bases. Every input row is already perfectly
+independent; the challenge is to redistribute its elements so that independence also holds in every
+output column.
+The conjecture connects determinant identities, Latin-square parity, basis exchange, matroid
+intersection, probabilistic packing, and computation. It was proved for strongly base-orderable matroids
+by Wild [3], connected to a colourful determinantal identity by Onn [4], and proved for paving matroids
+by Geelen and Humphries [5]. Polymath 12 in 2017 reframed the problem through common￾independent-set colouring [8]. Later work established linear-size, then asymptotically complete,
+packings of transversal bases [9–13]. The exact conjecture remains open in general.
+12.1 Gian-Carlo Rota and the structural viewpoint
+Gian-Carlo Rota (1932–1999) was an Italian-born American mathematician and philosopher and one of
+the principal architects of modern algebraic combinatorics. His work on Möbius inversion, incidence
+algebras, matroids, umbral calculus, and enumerative theory helped establish combinatorics as a field
+with its own organizing structures [1].
+The conjecture reflects that philosophy. Its surface is a finite permutation puzzle; its substance is the
+compatibility of two independence structures. Our methodological principle is therefore Rota-like: when
+direct construction stalls, search for the rank, closure, exchange, or lattice structure governing all legal
+constructions.
+13. The conjecture in two languages
+13.1 Vector-space formulation
+Conjecture 13.1 (vector form). Let V be an n-dimensional vector space over a field K. For each i [n], ∈
+let B(i)=(v(i,1),…,v(i,n)) be a basis of V. Then there are permutations π₁,…,π_n of [n] such that for every
+j [n], ∈
+T(j)={v(1,π (j)), v(2,π (j)), …, v(n,π_n(j))} ₁ ₂
+is a basis of V. Equivalently, permute each row of an n×n array so that every column is linearly
+independent.
+<PARSED TEXT FOR PAGE: 21 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 21
+13.2 Matroid formulation
+Conjecture 13.2 (matroid form). Let M be a rank-n matroid and let B(1),…,B(n) be n bases. Their
+labelled occurrences can be partitioned into n bases T(1),…,T(n) satisfying |T(j)∩B(i)|=1 for every
+i,j [n]. ∈
+A set containing exactly one labelled occurrence from each row is a transversal or rainbow set. If it is
+also a basis of M, it is a transversal basis or rainbow basis.
+13.3 Why occurrences must be labelled
+Different input bases may share the same underlying element. We replace repeated occurrences by
+distinct labelled parallel copies. The rows then become disjoint as bookkeeping sets, while two copies of
+the same element remain dependent. This parallel extension preserves every independence question
+relevant to the conjecture.
+13.4 The visual model
+Figure 3. The cyclic example. Row colours encode the input bases; blue column frames encode the desired output rainbow bases.
+Rota asks for an analogue of this rearrangement for arbitrary matroid bases.
+When all rows are labelled copies of the same basis (e₁,…,e_n), cyclic shifts solve the problem: position
+(i,j) receives e_{i+j mod n}. Each output column contains one copy of every basis direction. The pattern is
+a cyclic Latin square. In a general instance the combinatorial requirement “one from each row” is easy;
+the difficulty is preserving independence in all columns simultaneously.
+<PARSED TEXT FOR PAGE: 22 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 22
+14. Common bases and the true source of difficulty
+Let U=B(1) B(n) be the labelled multiset. Define a partition matroid P on U by declaring X ⊔ ⊔⋯
+independent when it contains at most one element from each row. A transversal basis is exactly a
+common basis of M and P.
+Rota = colour U with n colours so that every colour class is a common basis of M and
+P.
+The input rows already partition U into n bases of M. Any choice of n full transversals partitions U into n
+bases of P. The conjecture demands one partition that works in both matroids. Matroid intersection
+finds one common basis efficiently; Rota asks for a perfect decomposition into common bases. That
+global extendability requirement is the essential leap.
+15. Elementary results exposing the obstruction
+15.1 One transversal basis always exists
+Proposition 15.1. Every instance of Rota’s Basis Conjecture contains at least one transversal basis.
+Proof. Apply Rado’s theorem to B(1),…,B(n). For every nonempty I [n], the union _{i I}B(i) contains ⊆ ∈ ⋃
+a complete basis and therefore has rank n≥|I|. Rado supplies independent representatives t(i) B(i). ∈
+Their set has n elements in a rank-n matroid, so it is a basis. □
+Initially Rado’s inequalities have enormous slack. Once a transversal basis is removed, however, each
+residual row has only n−1 elements and the automatic argument disappears.
+15.2 A legal first choice need not extend
+Example 15.2. In K², let B(1)={e₁,e₂} and B(2)={e₁+e₂,e ₂}, where e ₂ is a labelled copy parallel to e₂. The ′ ′
+transversal {e₁,e₁+e₂} is a basis, but its complement {e₂,e ₂} is dependent. Nevertheless the full ′
+decomposition {e₁,e ₂} and {e₂,e₁+e₂} exists. ′
+Lesson. Rota is not a repeated application of Rado. The first basis must be chosen with regard to the
+rank profile of what remains. Feasibility and extendability are different notions.
+15.3 Two disjoint transversal bases
+Proposition 15.3. If n≥2, every Rota instance contains two disjoint transversal bases.
+Proof. Choose a transversal basis T={t(1),…,t(n)} with t(i) B(i), and put R(i)=B(i)−{t(i)}. Each R(i) is ∈
+independent of size n−1. If the full residual union R[ [n] ] has rank n, then Rado’s condition holds:
+<PARSED TEXT FOR PAGE: 23 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 23
+every proper nonempty family of residual rows contains an R(i) of rank n−1≥|I|, and the full family has
+rank n. Hence a second transversal basis exists.
+Suppose instead that the full residual union has rank n−1. Let H be its closure. Then H is a hyperplane,
+every R(i) spans H, and each t(i) lies outside H because R(i) {t(i)}=B(i) is a basis. ∪
+We claim that for some i and y R(i), the same-row exchange T =T−{t(i)} {y} is a basis. Otherwise ∈ ′ ∪
+R(i) cl(T−{t(i)}) for every i. Both cl(R(i))=H and cl(T−{t(i)}) are hyperplanes, so they are equal. For ⊆
+distinct i,j, the element t(j) belongs to T−{t(i)} and would therefore lie in H, contradicting t(j) H. ∉
+After such an exchange, the new remainder contains t(i) outside H and an unchanged R(j) spanning H
+for some j≠i. Its rank is n. We are back in the first case, so Rado supplies a second transversal basis. □
+For n=2 the two bases exhaust all labelled elements, proving the full conjecture in rank two. More
+importantly, the proof exhibits the model repair move: identify the unique possible rank obstruction,
+exchange within one colour while preserving the chosen basis, and force the remainder to escape its
+hyperplane.
+15.4 The large-obstruction principle
+Proposition 15.4. After k disjoint transversal bases have been removed, only families of more than n−k
+residual rows can obstruct the next application of Rado’s theorem.
+Proof. Every residual row R(i) is an independent set of size n−k. Thus every nonempty union R[I] has
+rank at least n−k. If |I|≤n−k, then r(R[I])≥n−k≥|I|, so Rado’s inequality is automatic. A violation
+requires |I|>n−k. □
+Bases already removed Residual row size Only possible obstructing row-set sizes
+0 n None: every nonempty union contains a full basis
+1 n−1 n
+2 n−2 n−1 or n
+3 n−3 n−2, n−1, or n
+k n−k n−k+1,…,n
+The obstruction family grows from the top downward. This is why the first repair is manageable and the
+third basis is the first genuinely new structural test.
+<PARSED TEXT FOR PAGE: 24 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 24
+15.5 Tight sets and uncrossing
+Definition 15.5. For residual rows R(1),…,R(n), write R[I]= _{i I}R(i) and f(I)=r(R[I]). Assuming f(I)≥| ⋃ ∈
+I|, call I tight when f(I)=|I|.
+Lemma 15.6 (uncrossing). If A and B are tight, then A B and A∩B are tight. ∪
+Proof. Rank submodularity and the Rado inequalities give |A|+|B|=f(A)+f(B)≥f(A B)+f(A∩B)≥|A B| ∪ ∪
++|A∩B|=|A|+|B|. Every inequality is equality, so the union and intersection are tight. □
+Dangerous sets are therefore structured rather than arbitrary. Inclusion-minimal nonempty tight sets
+are disjoint, and all tight sets form a lattice under union and intersection. Uncrossing is the rank￾theoretic analogue of replacing crossing cuts by a cleaner laminar family.
+16. Current landscape
+The table records the landmarks most relevant to this manuscript’s direction. It is not a complete
+history. The exact conjecture remains open in general.
+Milestone Scope Strategic significance
+Wild (1994) Strongly base-orderable matroids A powerful exchange bijection is sufficient.
+Geelen–Humphries
+(2006) All paving matroids Sparse small circuits suppress local dependence.
+Polymath 12 (2017) Cover by at most 2n−2 transversal bases Recasts the problem as common-independent-set colouring.
+Bucić–Kwan–Pokrovskiy–
+Sudakov (2020) (1/2−o(1))n disjoint transversal bases First linear-size packing for general matroids.
+Pokrovskiy (2020/2025) n−o(n) near-full rainbow independent sets Shows that the obstruction occupies a vanishing fraction.
+Kirchweger–Scheucher–
+Szeider (2022) All rank-4 matroids; special rank-5 cases Certified computation tests the exact frontier.
+Montgomery–Sauermann
+(2025) (1−o(1))n disjoint full transversal bases Asymptotically resolves the packing problem.
+Arndt–Moseley–Pruhs–
+Swamy–Zlatin (2026)
+Randomized asymptotic colouring
+algorithm Begins to make the asymptotic theory constructive.
+The asymptotic results sharpen the strategic picture. Large-scale randomness or averaging can construct
+nearly all columns. Any exact proof must control the final sparse residue, where rank defects are
+correlated and local greedy freedom has nearly vanished. This suggests a division of labour: asymptotic
+packing followed by a deterministic structural completion theorem.
+<PARSED TEXT FOR PAGE: 25 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 25
+17. Research programme
+17.1 Immediate target: the third transversal basis
+After two transversal bases are removed, every residual row contains n−2 independent elements. By the
+large-obstruction principle, a third transversal basis can fail only because a family of n−1 rows or the full
+family of n rows has insufficient rank. The next concrete problem is to classify these two obstruction
+types and determine which same-row exchanges among the first two columns repair them without
+creating a new defect.
+17.2 Exchange graphs
+Given chosen rainbow bases T₁,…,T_k, construct a directed graph whose vertices are labelled
+occurrences and whose arcs encode exchanges preserving one chosen basis and its colour condition. A
+directed alternating path would represent a sequence of swaps, just as in matching and matroid
+intersection. The desired theorem would have the form:
+Proposed augmentation principle. Every residual Rado obstruction either admits a colour￾preserving exchange path that strictly improves the residual rank profile, or yields a canonical tight￾set certificate with enough structure to analyse directly.
+17.3 Tight-set potentials
+For a partial decomposition, record f(I)=r(R[I]) and order the collection of deficiencies δ(I)=|I|−f(I)
+lexicographically, beginning with the largest row sets. Choose the partial decomposition with the best
+possible profile. If an exchange improves the first defective entry without worsening earlier entries,
+maximality is contradicted. The uncrossing lemma should then force any remaining maximal tight sets
+toward a laminar or common-hyperplane configuration.
+17.4 Crossing between representable and abstract matroids
+In representable matroids, dependence can be measured by determinants, Plücker coordinates, and
+polynomial identities. In abstract matroids, the same phenomena appear as circuits, closure, and rank
+inequalities. We will repeatedly ask which linear-algebraic arguments use only matroid axioms and
+which genuinely use the field. Conversely, we will ask whether a tight-set configuration can be encoded
+by a determinant polynomial whose nonvanishing forces the desired rearrangement.
+<PARSED TEXT FOR PAGE: 26 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 26
+17.5 Computational laboratory
+Small computations should not merely verify the conjecture. Their main purpose is to falsify optimistic
+exchange lemmas and expose minimal counterexamples to greedy rules. Natural test classes include
+binary and ternary representable matroids, graphic matroids, sparse-paving matroids, and random
+vector configurations. Each experiment should record residual tight sets, rank deficiencies, fundamental
+circuits, and every exchange available at a locally optimal arrangement.
+18. Open questions carried forward
+1. Can the two-basis hyperplane repair be reformulated entirely as an augmenting-path argument
+that has a natural three-basis analogue?
+2. After two bases are removed, what intersections can occur between distinct tight sets of n−1
+rows?
+3. Does lexicographic maximality of the residual rank profile force maximal tight sets to be laminar or
+to share a hyperplane?
+4. Can a matroid-intersection exchange graph be lifted from one rainbow basis to a packing of
+several colour-disjoint rainbow bases?
+5. Which representable cases admit a direct determinant or Plücker-coordinate proof independent
+of the Alon–Tarsi conjecture?
+6. Can the asymptotic packing theorem be supplemented by a deterministic completion lemma
+under a quantitative rank-slack hypothesis?
+7. What is the smallest rank in which a proposed local exchange rule fails, and what tight-set
+certificate does that counterexample produce?
+<PARSED TEXT FOR PAGE: 27 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 27
+PART IV
+Reference Material and Working Record
+A compact glossary, theorem dependencies, conventions, version history, and
+bibliography.
+<PARSED TEXT FOR PAGE: 28 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 28
+Appendix A. Compact glossary
+Term Meaning in this manuscript
+Matching A set of pairwise endpoint-disjoint edges.
+Vertex cover A vertex set meeting every edge.
+Augmenting path An alternating path whose symmetric difference increases a matching or common independent set.
+Separator Vertices or edges whose deletion destroys specified connectivity.
+Independent set A member of a matroid’s independence family.
+Basis A maximal independent set; all bases have size r(M).
+Circuit A minimal dependent set.
+Rank r(X) The size of a largest independent subset of X.
+Closure cl(X) Elements whose addition does not increase r(X).
+Flat / hyperplane A closed set / a maximal proper flat of rank r(M)−1.
+Transversal A selection using one element from each indexed row or colour class.
+Rainbow basis A transversal that is also a matroid basis.
+Tight set A row-index set I for which r(R[I])=|I|.
+Uncrossing Using submodularity to replace crossing tight objects by their union and intersection.
+Appendix B. Theorem-dependency guide
+To understand… First master… Because…
+Hall’s theorem Bipartite graphs, matchings, augmenting
+paths The proof grows alternating reachable sets.
+Kőnig’s theorem Hall-level alternating reachability The same reachable set constructs the dual cover.
+Menger’s theorem Paths, cuts, max-flow/min-cut Disjoint routes become integral units of flow.
+Transversal matroids Hall and alternating paths Matchability is the independence notion.
+Gammoids Menger and separators Linkability by disjoint paths is the independence notion.
+Rado’s theorem Matroid rank and intersection Hall’s cardinality condition becomes a rank condition.
+Rota’s conjecture Rado, partition matroids, exchange,
+closure One rainbow basis is easy; global extendability is not.
+<PARSED TEXT FOR PAGE: 29 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 29
+Appendix C. Working conventions
+• All graphs and matroids are finite unless explicitly stated otherwise.
+• The symbol [n] denotes {1,…,n}.
+• Input bases are treated as disjoint sets of labelled occurrences; repeated underlying elements
+become parallel copies.
+• The rank and closure operators are written r and cl.
+• Established theorems, proved propositions, examples, heuristics, and open research questions are
+labelled separately.
+• The word “transversal” refers to the row/colour condition; “transversal basis” additionally
+requires matroid independence.
+Appendix D. Version log
+Version 0.1 — 22 July 2026. Established the historical and definitional framework; stated both forms
+of the conjecture; introduced the matroid-intersection viewpoint; proved the existence of one and
+two disjoint transversal bases; formulated the large-obstruction principle and tight-set uncrossing
+lemma; and set the next target at the three-basis stage.
+Version 0.2 — 26 July 2026. Consolidated the project conversations into one coherent manuscript.
+Added the full graph-theory route through matchings, Hall, Kőnig, Menger, max-flow/min-cut, and
+the augmentation-or-certificate principle; expanded matroid foundations and examples; added
+transversal matroids, gammoids, matroid intersection, Rado, and matroid union; inserted worked
+examples and visual figures; and reorganized the Rota material as the culmination of the theory.
+References
+[1] MIT News, “MIT professor Gian-Carlo Rota, mathematician and philosopher, is dead at 66,” 22 April 1999.
+[2] R. Huang and G.-C. Rota, “On the relations of various conjectures on Latin squares and straightening coefficients,” Discrete 
+Mathematics 128 (1994), 225–236. doi:10.1016/0012-365X(94)90114-7.
+[3] M. Wild, “On Rota’s problem about n bases in a rank n matroid,” Advances in Mathematics 108 (1994), 336–345. 
+doi:10.1006/aima.1994.1077.
+[4] S. Onn, “A colorful determinantal identity, a conjecture of Rota, and Latin squares,” American Mathematical Monthly 104 
+(1997), 156–159. doi:10.2307/2974985.
+[5] J. Geelen and P. J. Humphries, “Rota’s Basis Conjecture for paving matroids,” SIAM Journal on Discrete Mathematics 20 
+(2006), 1042–1045. doi:10.1137/060655596.
+<PARSED TEXT FOR PAGE: 30 / 30>
+TOWARD ROTA’S BASIS CONJECTURE
+Living manuscript · v0.2 | 30
+[6] J. Geelen and K. Webb, “On Rota’s Basis Conjecture,” SIAM Journal on Discrete Mathematics 21 (2007), 802–804. 
+doi:10.1137/060666494.
+[7] D. G. Glynn, “The conjectures of Alon–Tarsi and Rota in dimension prime minus one,” SIAM Journal on Discrete Mathematics
+24 (2010), 394–399. doi:10.1137/080732968.
+[8] Polymath 12, “Rota’s Basis Conjecture,” collaborative project archive, 2017.
+[9] M. Bucić, M. Kwan, A. Pokrovskiy, and B. Sudakov, “Halfway to Rota’s Basis Conjecture,” International Mathematics 
+Research Notices (2020). doi:10.1093/imrn/rnaa004.
+[10] A. Pokrovskiy, “Rota’s Basis Conjecture holds asymptotically,” arXiv:2008.06045; Proceedings of the American 
+Mathematical Society 153 (2025).
+[11] M. Kirchweger, M. Scheucher, and S. Szeider, “A SAT Attack on Rota’s Basis Conjecture,” LIPIcs SAT 236 (2022), Article 4. 
+doi:10.4230/LIPIcs.SAT.2022.4.
+[12] R. Montgomery and L. Sauermann, “Asymptotically-tight packing and covering with transversal bases in Rota’s Basis 
+Conjecture,” arXiv:2508.05601 (2025).
+[13] S. Arndt, B. Moseley, K. Pruhs, C. Swamy, and M. Zlatin, “Approximation Algorithms for Matroid-Intersection Coloring with 
+Applications to Rota’s Basis Conjecture,” arXiv:2604.03735 (2026).
+[14] J. Oxley, Matroid Theory, 2nd ed., Oxford University Press, 2011.
+[15] J. A. Bondy and U. S. R. Murty, Graph Theory, Springer, 2008.
+[16] R. Diestel, Graph Theory, 5th ed., Springer, 2017.
+[17] P. Hall, “On representatives of subsets,” Journal of the London Mathematical Society 10 (1935), 26–30.
+[18] K. Menger, “Zur allgemeinen Kurventheorie,” Fundamenta Mathematicae 10 (1927), 96–115.
+[19] J. Edmonds, “Matroids and the greedy algorithm,” Mathematical Programming 1 (1971), 127–136.
+[20] J. Edmonds, “Submodular functions, matroids, and certain polyhedra,” in Combinatorial Structures and Their Applications, 
+Gordon and Breach, 1970.
+[21] R. Rado, “A theorem on independence relations,” Quarterly Journal of Mathematics 13 (1942), 83–89.

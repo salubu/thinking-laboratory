@@ -1,0 +1,378 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hall’s Theorem Laboratory | The Thinking Laboratory</title><style>:root{--foreground:#172b2a;--background:#fffefa;--border:#b8c5bb;--muted:#576b66;--muted-foreground:#576b66;--green:#28765a;--red:#a34e32;--viz-series-1:#6487a6;--primary:#204d43;--primary-foreground:white;--secondary:#e8ede4;--card:#fffefa;--accent:#e8ede4;--accent-foreground:#204d43}*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:var(--foreground);font:16px/1.6 system-ui,sans-serif}main,header{max-width:950px;margin:auto;padding:24px}header{border-bottom:1px solid var(--border)}a{color:var(--primary)}h1{font:normal clamp(30px,5vw,46px)/1.15 Georgia,serif}.btn{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:4px;padding:8px 13px;font:inherit;cursor:pointer}.btn-primary{background:var(--primary);color:white}.muted{color:var(--muted)}button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}</style></head><body><header><a href="../">The Thinking Laboratory</a> · <a href="../published.html#MAT-003">Hall’s theorem article</a></header><main><h1>Hall’s theorem: interactive laboratory</h1><p>Select a scenario and a subset of the left vertices. The graph displays its neighbourhood, Hall’s inequality and a maximum matching.</p><div id="hall-theorem-lab">
+  <style>
+    #hall-theorem-lab {
+      color: var(--foreground);
+      width: 100%;
+    }
+    #hall-theorem-lab .hall-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    #hall-theorem-lab .hall-scenarios,
+    #hall-theorem-lab .hall-subsets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    #hall-theorem-lab .hall-status {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      margin-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    #hall-theorem-lab .hall-sets {
+      min-width: 0;
+    }
+    #hall-theorem-lab .hall-set-line {
+      overflow-wrap: anywhere;
+    }
+    #hall-theorem-lab .hall-inequality {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    #hall-theorem-lab .hall-inequality.good {
+      color: var(--green);
+    }
+    #hall-theorem-lab .hall-inequality.bad {
+      color: var(--red);
+    }
+    #hall-theorem-lab .hall-stage {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      min-height: 320px;
+    }
+    #hall-theorem-lab .hall-edges {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    #hall-theorem-lab .hall-edge {
+      stroke: var(--border);
+      stroke-width: 1.4;
+      vector-effect: non-scaling-stroke;
+    }
+    #hall-theorem-lab .hall-edge.incident {
+      stroke: var(--viz-series-1);
+      stroke-width: 2;
+    }
+    #hall-theorem-lab .hall-edge.matching {
+      stroke: var(--green);
+      stroke-width: 4;
+    }
+    #hall-theorem-lab .hall-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      background: var(--background);
+      color: var(--foreground);
+      font-weight: 500;
+    }
+    #hall-theorem-lab .hall-node.left {
+      left: 12%;
+      cursor: pointer;
+    }
+    #hall-theorem-lab .hall-node.right {
+      left: 88%;
+      cursor: default;
+    }
+    #hall-theorem-lab .hall-node.in-subset {
+      border-color: var(--viz-series-1);
+      background: color-mix(in srgb, var(--viz-series-1) 18%, var(--background));
+    }
+    #hall-theorem-lab .hall-node.in-neighborhood {
+      border-color: var(--viz-series-1);
+      background: color-mix(in srgb, var(--viz-series-1) 18%, var(--background));
+    }
+    #hall-theorem-lab .hall-node.obstruction {
+      border-color: var(--red);
+      background: color-mix(in srgb, var(--red) 18%, var(--background));
+    }
+    #hall-theorem-lab .hall-node.bottleneck {
+      border-color: var(--viz-series-3);
+      background: color-mix(in srgb, var(--viz-series-3) 20%, var(--background));
+    }
+    #hall-theorem-lab .hall-node.unmatched {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 30%, transparent);
+    }
+    #hall-theorem-lab .hall-column-label {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      color: var(--muted-foreground);
+    }
+    #hall-theorem-lab .hall-column-label.left {
+      left: 12%;
+    }
+    #hall-theorem-lab .hall-column-label.right {
+      left: 88%;
+    }
+    #hall-theorem-lab .hall-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem 1rem;
+      color: var(--muted-foreground);
+    }
+    #hall-theorem-lab .hall-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    #hall-theorem-lab .hall-key-line {
+      width: 1.6rem;
+      border-top: 4px solid var(--green);
+    }
+    #hall-theorem-lab .hall-key-dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--viz-series-1) 20%, var(--background));
+      border: 2px solid var(--viz-series-1);
+    }
+    #hall-theorem-lab .hall-key-dot.bad {
+      background: color-mix(in srgb, var(--red) 18%, var(--background));
+      border-color: var(--red);
+    }
+    @media (max-width: 480px) {
+      #hall-theorem-lab .hall-status {
+        grid-template-columns: 1fr;
+      }
+      #hall-theorem-lab .hall-inequality {
+        justify-self: start;
+      }
+      #hall-theorem-lab .hall-stage {
+        height: 350px;
+        min-height: 350px;
+      }
+    }
+  </style>
+
+  <div class="hall-controls">
+    <div class="hall-scenarios" role="group" aria-label="Choose an example">
+      <button type="button" class="btn btn-primary" data-scenario="good" aria-pressed="true">Hall holds</button>
+      <button type="button" class="btn" data-scenario="bad" aria-pressed="false">Hall fails</button>
+    </div>
+    <div class="hall-subsets" aria-label="Choose the subset S">
+      <span class="text-muted">Toggle members of S:</span>
+      <button type="button" class="btn" data-left="a1" aria-pressed="true">a₁</button>
+      <button type="button" class="btn" data-left="a2" aria-pressed="true">a₂</button>
+      <button type="button" class="btn" data-left="a3" aria-pressed="true">a₃</button>
+      <button type="button" class="btn" data-left="a4" aria-pressed="false">a₄</button>
+    </div>
+  </div>
+
+  <div class="hall-status" aria-live="polite">
+    <div class="hall-sets">
+      <div class="hall-set-line" data-set-s></div>
+      <div class="hall-set-line text-muted" data-set-n></div>
+    </div>
+    <div class="hall-inequality" data-inequality></div>
+  </div>
+
+  <div class="hall-stage" role="img" aria-labelledby="hall-live-description">
+    <div class="hall-column-label left text-small">Applicants A</div>
+    <div class="hall-column-label right text-small">Jobs B</div>
+    <svg class="hall-edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="sr-only" id="hall-live-description"></div>
+  </div>
+
+  <div class="hall-legend text-small">
+    <span class="hall-key"><span class="hall-key-line"></span>matching edge</span>
+    <span class="hall-key"><span class="hall-key-dot"></span>selected S and N(S)</span>
+    <span class="hall-key"><span class="hall-key-dot bad"></span>Hall obstruction</span>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.getElementById("hall-theorem-lab");
+      const stage = root.querySelector(".hall-stage");
+      const edgeLayer = root.querySelector(".hall-edges");
+      const sLine = root.querySelector("[data-set-s]");
+      const nLine = root.querySelector("[data-set-n]");
+      const inequality = root.querySelector("[data-inequality]");
+      const description = root.querySelector("#hall-live-description");
+
+      const labels = {
+        a1: "a₁",
+        a2: "a₂",
+        a3: "a₃",
+        a4: "a₄"
+      };
+      const scenarios = {
+        good: {
+          right: ["1", "2", "3", "4", "5"],
+          edges: {
+            a1: ["1", "2"],
+            a2: ["1", "3"],
+            a3: ["2", "4"],
+            a4: ["3", "5"]
+          },
+          matching: [["a1", "2"], ["a2", "1"], ["a3", "4"], ["a4", "3"]],
+          defaultSubset: ["a1", "a2", "a3"]
+        },
+        bad: {
+          right: ["1", "2", "3", "4"],
+          edges: {
+            a1: ["1", "2"],
+            a2: ["1", "2"],
+            a3: ["1", "2"],
+            a4: ["3", "4"]
+          },
+          matching: [["a1", "1"], ["a2", "2"], ["a4", "3"]],
+          defaultSubset: ["a1", "a2", "a3"]
+        }
+      };
+
+      let scenarioName = "good";
+      let subset = new Set(scenarios.good.defaultSubset);
+      const leftNodes = ["a1", "a2", "a3", "a4"];
+
+      function yPositions(count) {
+        if (count === 1) return [50];
+        return Array.from({ length: count }, (_, index) => 18 + index * 70 / (count - 1));
+      }
+
+      function makeNode(side, id, label, top) {
+        const node = document.createElement(side === "left" ? "button" : "span");
+        node.className = "hall-node " + side;
+        node.dataset.node = id;
+        node.textContent = label;
+        node.style.top = top + "%";
+        if (side === "left") {
+          node.type = "button";
+          node.setAttribute("aria-label", "Toggle " + label + " in subset S");
+          node.addEventListener("click", () => {
+            if (subset.has(id)) subset.delete(id);
+            else subset.add(id);
+            renderState();
+          });
+        }
+        stage.appendChild(node);
+      }
+
+      function rebuildGraph() {
+        stage.querySelectorAll(".hall-node").forEach((node) => node.remove());
+        edgeLayer.replaceChildren();
+        const scenario = scenarios[scenarioName];
+        const leftY = yPositions(leftNodes.length);
+        const rightY = yPositions(scenario.right.length);
+
+        leftNodes.forEach((id, index) => makeNode("left", id, labels[id], leftY[index]));
+        scenario.right.forEach((id, index) => makeNode("right", id, id, rightY[index]));
+
+        Object.entries(scenario.edges).forEach(([left, rights]) => {
+          rights.forEach((right) => {
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.classList.add("hall-edge");
+            line.dataset.left = left;
+            line.dataset.right = right;
+            line.setAttribute("x1", "12");
+            line.setAttribute("y1", String(leftY[leftNodes.indexOf(left)]));
+            line.setAttribute("x2", "88");
+            line.setAttribute("y2", String(rightY[scenario.right.indexOf(right)]));
+            edgeLayer.appendChild(line);
+          });
+        });
+      }
+
+      function renderState() {
+        const scenario = scenarios[scenarioName];
+        const neighbors = new Set();
+        subset.forEach((left) => {
+          scenario.edges[left].forEach((right) => neighbors.add(right));
+        });
+        const violates = neighbors.size < subset.size;
+        const matchingKeys = new Set(
+          scenario.matching.map(([left, right]) => left + "-" + right)
+        );
+        const matchedLeft = new Set(scenario.matching.map(([left]) => left));
+
+        root.querySelectorAll("[data-left]").forEach((button) => {
+          const active = subset.has(button.dataset.left);
+          button.setAttribute("aria-pressed", String(active));
+          button.classList.toggle("btn-primary", active);
+        });
+
+        stage.querySelectorAll(".hall-node.left").forEach((node) => {
+          const active = subset.has(node.dataset.node);
+          node.classList.toggle("in-subset", active && !violates);
+          node.classList.toggle("obstruction", active && violates);
+          node.classList.toggle("unmatched", !matchedLeft.has(node.dataset.node));
+          node.setAttribute("aria-pressed", String(active));
+        });
+        stage.querySelectorAll(".hall-node.right").forEach((node) => {
+          const active = neighbors.has(node.dataset.node);
+          node.classList.toggle("in-neighborhood", active && !violates);
+          node.classList.toggle("bottleneck", active && violates);
+        });
+        edgeLayer.querySelectorAll(".hall-edge").forEach((line) => {
+          const key = line.dataset.left + "-" + line.dataset.right;
+          line.classList.toggle("incident", subset.has(line.dataset.left));
+          line.classList.toggle("matching", matchingKeys.has(key));
+        });
+
+        const subsetLabels = leftNodes.filter((id) => subset.has(id)).map((id) => labels[id]);
+        const neighborLabels = scenario.right.filter((id) => neighbors.has(id));
+        sLine.textContent = "S = {" + subsetLabels.join(", ") + "}";
+        nLine.textContent = "N(S) = {" + neighborLabels.join(", ") + "}";
+        inequality.textContent =
+          "|N(S)| = " + neighbors.size + (violates ? " < " : " ≥ ") + subset.size + " = |S|";
+        inequality.classList.toggle("good", !violates);
+        inequality.classList.toggle("bad", violates);
+
+        const matchingSize = scenario.matching.length;
+        description.textContent =
+          "Bipartite graph with selected set S of size " + subset.size +
+          " and neighborhood N of size " + neighbors.size + ". " +
+          (violates
+            ? "Hall's condition fails for this subset, so no matching can cover every applicant."
+            : "Hall's inequality holds for this subset. The displayed maximum matching covers " +
+              matchingSize + " applicants.");
+      }
+
+      function selectScenario(name) {
+        scenarioName = name;
+        subset = new Set(scenarios[name].defaultSubset);
+        root.querySelectorAll("[data-scenario]").forEach((button) => {
+          const active = button.dataset.scenario === name;
+          button.setAttribute("aria-pressed", String(active));
+          button.classList.toggle("btn-primary", active);
+        });
+        rebuildGraph();
+        renderState();
+      }
+
+      root.querySelectorAll("[data-scenario]").forEach((button) => {
+        button.addEventListener("click", () => selectScenario(button.dataset.scenario));
+      });
+      root.querySelectorAll("[data-left]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const id = button.dataset.left;
+          if (subset.has(id)) subset.delete(id);
+          else subset.add(id);
+          renderState();
+        });
+      });
+
+      selectScenario("good");
+    })();
+  </script>
+</div><p class="muted">Recovered interactive example from the July 2026 visual laboratory. Wrapped for standalone website use; the original matching logic is retained.</p></main></body></html>

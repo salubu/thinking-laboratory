@@ -1,6 +1,61 @@
 {
   "articles": [
     {
+      "id": "MAT-001",
+      "title": "Why Does a 720° Rotation Differ from a 360° Rotation?",
+      "discipline": "Mathematics",
+      "format": "Educational chapter",
+      "series": "The Geometry of Quantum Mechanics",
+      "summary": "A journey from ordinary rotations to the topology of rotation histories and quantum spin.",
+      "body": "## The original question\n\nWhen an object turns through a full revolution, its orientation returns to where it started. Why, then, does a second revolution matter? Our discussions about the topology of rotations and the quantization of angular momentum began with this apparent contradiction. The resolution is that the history of a rotation carries information not contained in its final orientation.\n\n## A space of orientations\n\nThe group of proper rotations in three dimensions is\n\n$$SO(3)=\\{R\\in\\mathbb R^{3\\times3}:R^TR=I,\\ \\det R=1\\}.$$\n\nA rotation can be specified by an axis and an angle between zero and $\\pi$. At angle $\\pi$, opposite axes specify the same rotation. Thus the closed three-dimensional ball, with antipodal boundary points identified, describes the topology of $SO(3)$. This space is homeomorphic to real projective three-space, not the projective plane.\n\nA rotation through $2\\pi$ about a fixed axis is a closed path in $SO(3)$. A closed path need not be continuously deformable to a constant path while keeping its endpoints fixed.\n\n## Two histories, one endpoint\n\nUnit quaternions provide a double covering of the rotation group. The covering space is $S^3$, or equivalently $SU(2)$. Each rotation corresponds to a pair of unit quaternions $q$ and $-q$. A rotation through angle $\\theta$ lifts to\n\n$$q(\\theta)=\\cos(\\theta/2)+\\mathbf n\\sin(\\theta/2),$$\n\nwhere $\\mathbf n$ is a unit imaginary quaternion. The lift of a full revolution starting at $1$ ends at $-1$. The lift of two full revolutions returns to $1$. A continuous deformation of a loop cannot change which of the two discrete endpoints its lift reaches. Since $S^3$ is simply connected, a lifted closed loop can be contracted. This explains why\n\n$$\\pi_1(SO(3))\\cong\\mathbb Z_2.$$\n\nThe belt trick makes the distinction tangible: a single full twist cannot be removed by the permitted continuous motions, whereas two twists can.\n\n## From geometry to spin\n\nA spin-$1/2$ state transforms under\n\n$$U(\\theta)=\\exp(-i\\theta\\,\\mathbf n\\cdot\\boldsymbol\\sigma/2).$$\n\nTherefore $U(2\\pi)=-I$ and $U(4\\pi)=I$. The sign of an isolated state vector is not directly observable. It becomes meaningful as a relative phase when a rotated component is recombined coherently with a reference component. The rotation group and its double cover thus illuminate the distinction between classical orientation and quantum transformation.\n\n## An open direction\n\nCan different topological classes of rotational histories contribute coherently to a quantum amplitude? This is a question about a specified dynamical model and its allowed paths, not a claim that nature must choose one literal rotation. Our next chapters will develop that connection through path integrals and the Hopf fibration.\n\n*Developed from our November 11–12 discussions. Edited reconstruction, not a transcript.*",
+      "refs": [
+        {
+          "title": "Lie Groups: course resources and belt trick",
+          "author": "John C. Baez",
+          "url": "https://math.ucr.edu/home/baez/lie_groups/"
+        },
+        {
+          "title": "An Elementary Introduction to the Hopf Fibration",
+          "author": "David W. Lyons (2003)",
+          "url": "https://doi.org/10.2307/3219300"
+        }
+      ],
+      "publishedAt": "2026-12-01T01:23:08.960Z"
+    },
+    {
+      "id": "RES-001",
+      "title": "Can Algebraic Laws Emerge from Random Processes?",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "The Emergence of Algebraic Laws",
+      "summary": "A preliminary framework for history-dependent choices, equivalence of processes, and probabilistic measures of commutativity.",
+      "body": "## Motivation\n\nIn our earlier investigation we considered a finite set equipped with a choice function. Rather than starting with a familiar algebraic structure, we asked whether algebraic relations could emerge from equivalences between processes. The following notebook develops a tractable version of that question.\n\n## Deterministic choices and histories\n\nLet $X$ be finite. A choice function is a map\n\n$$f:\\mathcal P(X)\\setminus\\{\\varnothing\\}\\to X,\\qquad f(A)\\in A.$$\n\nDefine the deletion operator $D_f(A)=A\\setminus\\{f(A)\\}$ for nonempty $A$ and set $D_f(\\varnothing)=\\varnothing$. These operators are endomaps of $\\mathcal P(X)$. Together with the identity they generate a monoid under composition. Different sequences of choices may induce exactly the same map.\n\nLet $\\mathcal W$ be the free monoid of words in a specified family of choice operators, and $\\Phi$ its evaluation homomorphism into the transformation monoid. The relation\n\n$$u\\sim v\\iff\\Phi(u)=\\Phi(v)$$\n\nis a monoid congruence. It is the equality of transformations on every starting subset, rather than merely agreement on one selected initial condition.\n\n## A four-element laboratory\n\nFor $|X|=4$, choices can be made independently on each nonempty subset. There are\n\n$$\\prod_{k=1}^4 k^{\\binom4k}=2^6\\cdot3^4\\cdot4=20736$$\n\ndeterministic choice functions. This finite system provides a natural computational laboratory for examining the distribution of algebraic relations. In particular, we can ask which pairs of deletion maps commute and how those relations depend on the rules defining the maps.\n\n## Allowing choice to depend on history\n\nWe proposed replacing deterministic choice with conditional probabilities $p(x\\mid A,h)$, where $h$ records prior decisions. The state must now include the history, not merely the remaining subset. A transition removes an element $x$ and appends the decision to $h$, with the specified conditional probability. The resulting process is Markovian on the augmented state space.\n\nOne must specify which parts of history are observable. The full history and the final subset may induce different notions of equivalence; agreement of observable outcomes alone need not define a composition-compatible congruence.\n\n## A candidate algebraic order parameter\n\nAs a new, explicit testable proposal, take two stochastic transition operators $P$ and $Q$ acting on a finite state space, and an initial distribution $\\mu$. Define\n\n$$C_\\mu(P,Q)=\\tfrac12\\|\\mu PQ-\\mu QP\\|_1.$$\n\nThis measures the statistical distinguishability of exchanging the order of the two operations. It lies between zero and one. Averaging over a specified family of operator pairs and initial states gives a candidate measure of noncommutativity. If every point-mass initial distribution gives zero, the operators commute as matrices.\n\nThe quantity is a proposed operational diagnostic; it is not asserted to be novel. Its behavior may depend strongly on the model, observation scheme and choice of ensemble.\n\n## The research question\n\nCan a family of probabilistic, history-dependent rules develop different effective algebraic relations as a control parameter varies? A genuine phase transition would require a suitable limiting family, such as a growing state space, and a precise definition of nonanalyticity or symmetry breaking. A smooth change in a finite experiment alone would not demonstrate such a transition.\n\nThe next step is to construct a reproducible finite model, measure its algebraic order parameter, and determine whether any limiting behavior can be proved.\n\n*Preliminary research notebook from our November 12 discussions. The diagnostic above is an editorial extension of the earlier proposal; novelty and related literature remain to be investigated.*",
+      "refs": [],
+      "publishedAt": "2026-12-01T01:23:08.960Z"
+    },
+    {
+      "id": "MAT-002",
+      "title": "The Hopf Fibration: A Hidden Geometry of the Universe",
+      "discipline": "Mathematics",
+      "format": "Educational chapter",
+      "series": "The Geometry of Quantum Mechanics",
+      "summary": "How a three-sphere decomposes into linked circles, and why this geometry appears in the description of a qubit.",
+      "body": "## The question\n\nCan a three-dimensional space be decomposed into circles in such a way that every pair of circles is linked? The Hopf fibration offers a remarkable answer. Our earlier investigation approached this construction through topology, geometry and the relation between quantum states and observable properties.\n\n## From complex coordinates to a sphere\n\nWrite the unit three-sphere as\n\n$$S^3=\\{(z_1,z_2)\\in\\mathbb C^2:|z_1|^2+|z_2|^2=1\\}.$$\n\nThe Hopf map sends this space to the ordinary unit sphere in $\\mathbb R^3$:\n\n$$h(z_1,z_2)=(2\\operatorname{Re}(\\bar z_1z_2),2\\operatorname{Im}(\\bar z_1z_2),|z_1|^2-|z_2|^2).$$\n\nWhy does the image lie on the sphere? The sum of the squares of its three coordinates is\n\n$$4|z_1|^2|z_2|^2+(|z_1|^2-|z_2|^2)^2=(|z_1|^2+|z_2|^2)^2=1.$$\n\nMultiplying both complex coordinates by the same phase leaves the image unchanged. Conversely, two normalized vectors with the same image differ only by a common phase: their rank-one projectors are identical. Each point of $S^2$ therefore represents an entire circle of points in $S^3$.\n\n## Fibers that are linked\n\nThe fibers are the circles $\\{e^{i\\phi}(z_1,z_2):\\phi\\in\\mathbb R\\}$. Stereographic projection from $S^3$ into ordinary three-dimensional space makes the geometry easier to imagine. Except for the fiber through the projection point, which becomes a line, the projected fibers are circles. Distinct fibers are linked once (up to orientation). The two coordinate circles, given by $z_1=0$ and $z_2=0$, form a particularly simple example.\n\nLocally this construction looks like a product of a patch of the sphere with a circle. Globally, it is not a product: $S^3$ is simply connected, while $S^2\\times S^1$ has fundamental group $\\mathbb Z$. The topology cannot be reconstructed by simply placing an independent circle at each point without specifying how they fit together.\n\n## The geometry of a qubit\n\nA normalized two-component quantum state has four real coordinates with one normalization constraint. Its state vector belongs to $S^3$. Physically equivalent pure states differ by an overall phase. The space of rays is consequently $\\mathbb{CP}^1\\cong S^2$, the Bloch sphere. The Hopf fibration expresses this quotient geometrically.\n\nThis also clarifies a distinction from the previous article: the Hopf map has circle fibers, whereas the covering $SU(2)\\to SO(3)$ has two-point fibers. Both involve $S^3$, but they are different maps.\n\n## Why it matters\n\nThe Hopf construction gives a concrete entry point to fiber bundles and geometric phases. It teaches us that locally invisible degrees of freedom can participate in globally nontrivial geometry. The next question is how such topology appears in physical fields, particularly the magnetic monopole.\n\n*Developed from our November 10 discussion; edited educational reconstruction.*",
+      "refs": [
+        {
+          "title": "An Elementary Introduction to the Hopf Fibration",
+          "author": "David W. Lyons (2003)",
+          "url": "https://doi.org/10.2307/3219300"
+        },
+        {
+          "title": "A young person’s guide to the Hopf fibration",
+          "author": "Zachary Treisman (2009)",
+          "url": "https://arxiv.org/abs/0908.1205"
+        }
+      ],
+      "publishedAt": "2026-12-01T01:23:08.960Z"
+    },
+    {
       "id": "PHY-001",
       "title": "Does Time Slow Down Near Absolute Zero?",
       "discipline": "Physics",

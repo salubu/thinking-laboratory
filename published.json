@@ -1,6 +1,395 @@
 {
   "articles": [
     {
+      "id": "GOL-000",
+      "title": "Towards Goldbach: Quantum Arithmetic and Spectral Factorization Geometry",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 0,
+      "summary": "A complete research programme tracing Goldbach from Dirichlet character energies to quantum spectral statistics, Euclidean geometry and finite moment certificates.",
+      "body": "**Research programme · 1 December 2026 · Published research notebook**\n\nCan the multiplicative structure of prime numbers force a particular additive representation? This collection follows a sustained investigation of the binary Goldbach conjecture, beginning with the Riemann hypothesis, passing through arithmetic Fourier analysis, quantum spectral statistics and Euclidean lattice geometry, and arriving at a finite-dimensional moment problem for prime factorizations. The aim is not merely to reformulate Goldbach: it is to identify mathematical objects that can be studied independently and establish rigorous criteria whose missing estimates are explicit.\n\n## Reading guide\n\n| Part | Research chapter | Central object |\n|---|---|---|\n| I | Riemann, Goldbach and arithmetic reflection | Dirichlet character energies |\n| II | Dyadic conductors | Multiscale profile and Haar increments |\n| III | Möbius inversion and Vaughan's identity | Weighted determinant sums |\n| IV | General arithmetic filtrations | Conditional expectations and martingales |\n| V | From Li–Liu to L-function zeros | Low-zero second moments |\n| VI | Quantum chaos and the Fermi gas | Structure factors and model gaps |\n| VII | Spectral symmetry breaking | Parity-sensitive generating functions |\n| VIII | Functional equations and susceptibility | Arithmetic response functions |\n| IX | Euclidean obstacle geometry | Lattice lines and local sieves |\n| X | Hyperbolic factorization geometry | Compression of composite survivors |\n| XI | Spectral factorization geometry | Simplex, Chebyshev filters, moment matrices |\n| XII | Computational appendix and research roadmap | Reproducible tests and open estimates |\n\nThe original article MAT-005, *From Riemann to Goldbach*, remains in the journal. This series extends and consolidates it; it does not replace it. The notation distinguishes prime-only counts from von Mangoldt weighted counts, and coprime counts from unrestricted counts. All claims about GRH are presented with the hypothesis stated, irrespective of the November 2026 formalization reports. The Lean community's repository documents the reported Alpöge proofs of RH and Dirichlet GRH; this project does not independently replay them.\n\n## What the investigation achieves\n\nThe exact identities, geometric inequalities and model calculations below are distinct from the unresolved estimates. A positive lower bound for a prescribed binary prime correlation remains missing. Many ingredients are classical, and no priority claim is made for their combination. In particular, changing the mathematical language does not remove the sieve parity barrier. The computational tables are demonstrations using known primes or factorizations, not proofs of asymptotic results.\n\n## Open problem\n\nDevelop a source of arithmetic information beyond marginal prime distributions, capable of separating the prime sector from the composite sector uniformly for every sufficiently large even integer. The final chapter proposes moment inequalities and diagnostics for evaluating whether a candidate technique genuinely adds that information.\n\n## Chapter navigation\n\n- [Riemann, Goldbach and the Reflection Operator](#GOL-001)\n- [Dyadic Conductors and the Riemann Zeros](#GOL-002)\n- [Möbius Inversion, Vaughan's Identity and Weighted Determinants](#GOL-003)\n- [Arithmetic Filtrations and General Reflection Correlations](#GOL-004)\n- [Low-Lying L-Function Zeros and Directional Spectral Bounds](#GOL-005)\n- [Quantum Chaos, Fermionic Structure Factors and Model Gaps](#GOL-006)\n- [Spectral Symmetry Breaking and Arithmetic Generating Functions](#GOL-007)\n- [Functional-Equation Symmetry and Arithmetic Susceptibility](#GOL-008)\n- [Euclidean Lattices, Periodic Obstacles and Goldbach Slices](#GOL-009)\n- [Hyperbolic Factorization and Geometric Compression](#GOL-010)\n- [Spectral Factorization Geometry: A Finite Moment Certificate](#GOL-011)\n- [Computational Appendix, Editorial Audit and Research Roadmap](#GOL-012)\n\n[Original MAT-005 article](#MAT-005)\n",
+      "refs": [
+        {
+          "title": "From Riemann to Goldbach: A Spectral Approach to the Additive Structure of Prime Numbers",
+          "author": "The Thinking Laboratory, MAT-005",
+          "url": "https://salubu.github.io/thinking-laboratory/published.html#MAT-005"
+        },
+        {
+          "title": "Lean formalization of RH and Dirichlet GRH",
+          "author": "Lean community, November 2026",
+          "url": "https://github.com/leanprover-community/riemann-hypothesis"
+        },
+        {
+          "title": "A Conditional Proof of the Goldbach Conjecture",
+          "author": "J. Li and J. Liu, 13 November 2026",
+          "url": "https://mrc.sdu.edu.cn/english/info/1018/1514.htm"
+        },
+        {
+          "title": "Landau’s problems through ratios of L-functions",
+          "author": "H. Gou, V. Y. Wang and M. W. Xu, November 2026",
+          "url": "https://arxiv.org/abs/2611.18825"
+        },
+        {
+          "title": "A general parity problem obstruction",
+          "author": "T. Tao, 2014",
+          "url": "https://terrytao.wordpress.com/2014/11/21/a-general-parity-problem-obstruction/"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-001",
+      "title": "Riemann, Goldbach and the Reflection Operator",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 1,
+      "summary": "Exact character orthogonality and reflection identities, normalized energy imbalance, and the distinction between averaged and pointwise Goldbach.",
+      "body": "## 1. Two different questions about primes\n\nBinary Goldbach asserts that every even $N\\geq4$ is the sum of two primes. RH concerns the real parts of nontrivial zeros of $\\zeta(s)$; Dirichlet GRH extends this to Dirichlet L-functions. The Euler product describes multiplication, whereas Goldbach describes addition. Neither a direct equivalence of the two conjectures nor a pointwise Goldbach lower bound from GRH alone is established here. An averaged weighted Goldbach estimate is a different matter: writing $R(n)=\\sum_{a+b=n}\\Lambda(a)\\Lambda(b)$, the estimate\n\n$$\\sum_{n\\le x}R(n)=\\frac{x^2}{2}+O_\\epsilon(x^{3/2+\\epsilon})$$\n\nfor every $\\epsilon>0$ is linked to RH through averaged Goldbach theory (see Bhowmik–Ruzsa and the references therein). Average positivity does not preclude individual exceptions. Chen's prime-plus-almost-prime theorem and Helfgott's ternary theorem illustrate the remaining difference between binary and other additive problems.\n\n## 2. Finite Fourier identity\n\nLet $U_N=(\\mathbb Z/N\\mathbb Z)^\\times$, $f(n)=\\log n$ for primes $n<N$ and zero otherwise. For a character modulo $N$, put\n\n$$P_N(\\chi)=\\sum_{p<N}\\chi(p)\\log p,\\qquad M=P_N(\\chi_0).$$\n\nOrthogonality gives the exact identity\n\n$$\\varphi(N)G^*(N)=\\sum_{\\chi\\bmod N}\\chi(-1)|P_N(\\chi)|^2,$$\n\nwhere $G^*(N)=\\sum_{n\\in U_N}f(n)f(N-n)$. This excludes noncoprime pairs, including the diagonal pair $p+p=N$; thus it is a sufficient positivity criterion for ordinary Goldbach, not an exact equivalent for all small integers. Define the even and odd energies $E_+$ and $E_-$ by splitting the sum according to $\\chi(-1)$. Their difference is nonnegative, and the ratio $(E_+-E_-)/(E_++E_-)$ lies in $[0,1]$ when the denominator is nonzero. The proposed lower bound of order $1/\\log N$ would suffice for large $N$.\n\nIn $\\ell^2(U_N)$ the reflection $J_Nf(n)=f(N-n)$ satisfies $J_N^*=J_N$ and $J_N^2=I$. Its spectral projections are $P_\\pm=(I\\pm J_N)/2$, yielding\n\n$$G^*(N)=\\langle f,J_Nf\\rangle=\\|P_+f\\|^2-\\|P_-f\\|^2.$$\n\nOn the full interval $\\{1,\\ldots,N-1\\}$ the same reflection identity holds for the unrestricted count $G(N)$, including diagonal pairs.\n\n## 3. Normalize the principal term\n\nWrite $D(N)=\\sum_{\\chi\\ne\\chi_0}\\chi(-1)|P_N(\\chi)|^2$ and $C(N)=\\varphi(N)G^*(N)/M^2$. Then $C=1+D/M^2$. The Hardy–Littlewood prediction is\n\n$$C(N)\\approx C_2\\prod_{\\substack{p\\mid N\\\\p>2}}\\frac{(p-1)^2}{p(p-2)},\\qquad C_2=\\prod_{p>2}\\left(1-\\frac1{(p-1)^2}\\right).$$\n\nThe displayed model ranges from $C_2\\approx0.6601618$ to at most 1; the asymptotic requires prime-pair input. A sufficient uniform estimate would be $D/M^2\\geq-1/2$ eventually. Standard GRH bounds each nonprincipal character sum by $O(\\sqrt N\\log^2N)$, but summing their squares absolutely over $\\varphi(N)$ characters loses the required cancellation. Artificial nonnegative vectors can mimic individual Fourier bounds while avoiding every reflected pair. This demonstrates a limitation of that proof strategy, not an impossibility of deriving Goldbach from GRH with additional ideas.\n\n## 4. Research context\n\nLi and Liu's 13 November 2026 institutional announcement describes a conditional Goldbach result using a compact self-adjoint operator and additional spectral assumptions. Later chapters compare this with our finite operator. The original MAT-005 article includes the first numerical investigation up to 200,000. The present appendix extends the dyadic experiment and includes independent central-interval computations.\n\n\n[Series overview](#GOL-000) · [Next chapter](#GOL-002)\n",
+      "refs": [
+        {
+          "title": "From Riemann to Goldbach: A Spectral Approach to the Additive Structure of Prime Numbers",
+          "author": "The Thinking Laboratory, MAT-005",
+          "url": "https://salubu.github.io/thinking-laboratory/published.html#MAT-005"
+        },
+        {
+          "title": "Lean formalization of RH and Dirichlet GRH",
+          "author": "Lean community, November 2026",
+          "url": "https://github.com/leanprover-community/riemann-hypothesis"
+        },
+        {
+          "title": "Some problems of Partitio numerorum III",
+          "author": "G. H. Hardy and J. E. Littlewood, 1923",
+          "url": "https://doi.org/10.1007/BF02403921"
+        },
+        {
+          "title": "Average Goldbach and the Quasi-Riemann Hypothesis",
+          "author": "G. Bhowmik and I. Z. Ruzsa",
+          "url": "https://arxiv.org/abs/1711.06442"
+        },
+        {
+          "title": "A Conditional Proof of the Goldbach Conjecture",
+          "author": "J. Li and J. Liu, 13 November 2026",
+          "url": "https://mrc.sdu.edu.cn/english/info/1018/1514.htm"
+        },
+        {
+          "title": "The ternary Goldbach conjecture is true",
+          "author": "H. A. Helfgott, 2013",
+          "url": "https://arxiv.org/abs/1312.7748"
+        },
+        {
+          "title": "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4 × 10^18",
+          "author": "T. Oliveira e Silva, S. Herzog and S. Pardi, 2014",
+          "url": "https://doi.org/10.1090/S0025-5718-2013-02787-1"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-002",
+      "title": "Dyadic Conductors and the Riemann Zeros",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 2,
+      "summary": "Haar-type conductor decomposition, monotone arithmetic model, Mellin transform and a randomized information obstruction.",
+      "body": "## 1. A multiscale test case\n\nFor $N=2^k$, $k\\geq3$, the reduced residue group is $C_2\\times C_{2^{k-2}}$. Each odd class is $(-1)^\\epsilon5^j$. Reflection flips the sign. Setting $a_j=f(5^j)$ and $b_j=f(-5^j)$ (representatives in $[1,N-1]$) gives $G(N)=2\\sum a_jb_j$.\n\nLet $M=\\sum_{2<p<N}\\log p$ and define\n\n$$C_j(N)=M^{-2}\\sum_{\\chi\\bmod 2^j}\\chi(-1)|P_N(\\chi)|^2,\\quad 1\\leq j\\leq k.$$\n\nThen $C_1=1$, $C_k=\\varphi(N)G(N)/M^2$. Inflation of characters gives $C_k=1+\\sum_{j=2}^k\\Delta_j$ where $\\Delta_j=C_j-C_{j-1}$ contains the exact-conductor $2^j$ contribution. GRH gives $|C_j-1|\\ll 2^j\\log^4N/N$. Taking $J=\\lfloor k-5\\log_2\\log N\\rfloor$ leaves only $O(\\log\\log N)$ conductor *levels* unresolved, not only that many characters.\n\n## 2. A Haar increment identity\n\nLet $B_j(a)$ be prime mass in the residue class $a$ modulo $2^j$. Orthogonality gives $C_j=2^{j-1}M^{-2}\\sum_a^* B_j(a)B_j(-a)$. For $q=2^j$ put $x=B_{j+1}(a)$, $y=B_{j+1}(a+q)$, $u=B_{j+1}(-a)$, $v=B_{j+1}(-a-q)$. Since\n\n$$2(xu+yv)-(x+y)(u+v)=(x-y)(u-v),$$\n\nwe have $\\Delta_{j+1}=2^{j-1}M^{-2}\\sum_a^*(x-y)(u-v)$. This is a signed Haar-type correlation between refinement imbalances. The actual increments need not be monotone.\n\n## 3. The Hardy–Littlewood model profile\n\nAssume uniform prime-pair asymptotics on the relevant truncated intervals for each fixed $r$. With $m=2^r$, the lines $p+q=tN/m$ have available length $(N/m)\\min(t,2m-t)$. The predicted fixed-band limit is\n\n$$L_r=\\frac{C_2}{m^2}\\sum_{t=1}^{2m-1}\\min(t,2m-t)\\prod_{\\substack{p\\mid t\\\\p>2}}\\frac{p-1}{p-2}.$$\n\nDefine $g(d)=\\prod_{p\\mid d}(p-2)^{-1}$ for odd squarefree $d$ and zero otherwise. The product in the sum is $\\sum_{d\\mid t}g(d)$. Summing the two arithmetic progressions on either side of $m$ gives\n\n$$\\sum_{\\substack{1\\le t<2m\\\\d\\mid t}}\\min(t,2m-t)=\\frac{m^2-\\operatorname{dist}(m,d\\mathbb Z)^2}{d}.$$\n\nSince $\\sum g(d)/d=C_2^{-1}$, the exact model identity is\n\n$$1-L_r=\\frac{C_2}{4^r}\\sum_{d\\ge1}\\frac{g(d)}d\\operatorname{dist}(2^r,d\\mathbb Z)^2.$$\n\nThe inequality $\\operatorname{dist}(2m,d\\mathbb Z)\\le2\\operatorname{dist}(m,d\\mathbb Z)$ and strictness for $d=3$ prove $C_2=L_0<L_1<L_2<\\cdots<1$. Dominated convergence gives $L_r\\to1$. In particular $L_1=5C_2/4$.\n\n## 4. The rate and Mellin transform\n\nPut $h(d)=dg(d)$ and $F(x)=\\sum_{d\\ge1}h(d)\\|x/d\\|^2$, with distance to the nearest integer denoted by $\\|\\cdot\\|$. The mean value of $h$ is $1/(2C_2)$: write $h=1*u$, where $\\sum |u(d)|/d<\\infty$, and evaluate the Euler product of $u$. A weighted Riemann sum (truncate near zero and infinity, using the boundedness of the mean and the $x^{-2}$ tail) yields\n\n$$F(x)\\sim\\frac{x}{2C_2}\\int_0^\\infty\\frac{\\|t\\|^2}{t^2}\\,dt=\\frac{x\\log2}{2C_2}.$$\n\nThe integral follows by summing on half-integer intervals, or from the Fourier series of squared distance. Hence $1-L_r\\sim(\\log2)/2^{r+1}$. These are unconditional results about the model only.\n\nThe Dirichlet series factors as\n\n$$H(s)=\\sum_d\\frac{h(d)}{d^s}=\\frac{\\zeta(s)}{\\zeta(2s)}E(s),\\qquad E(s)=\\frac1{1+2^{-s}}\\prod_{p>2}\\frac{1+\\frac{p}{p-2}p^{-s}}{1+p^{-s}}.$$\n\nThe latter product converges locally uniformly for $\\Re s>0$. For $1<\\Re s<2$,\n\n$$\\int_0^\\infty F(x)x^{-s-1}dx=H(s)K(s),\\quad K(s)=\\frac{(2\\pi)^s\\eta(2-s)}{2\\pi\\Gamma(1+s)\\sin(\\pi s/2)}.$$\n\nHere $\\eta$ is the Dirichlet eta function. The Fourier series proves the formula for $K$; $K(1)=\\log2$. Under RH the poles at $s=\\rho/2$ are not cancelled: $\\zeta(s)$ has no zero there, $\\eta(2-s)$ is nonzero in its absolute-convergence region, and a vanishing local numerator at real part $1/4$ would require $p^3=(p-2)^4$, impossible. Subtraction of the main term in the Mellin integral therefore rules out a continuous error $O(x^{1/4-\\epsilon})$. This does not imply the same oscillation along $x=2^r$. Compare Goldston–Suriajaya on singular-series Riesz means and zeta zeros.\n\n## 5. The information obstruction and a sufficient condition\n\nFix complementary coarse classes with masses $A,B$. Aligning child masses yields fine correlation $AB$; anti-aligning them yields zero, while both coarse masses agree. For bounded coarse masses $O(\\log N)$ (as for true prime masses at $q=N/2$), independent random orientations and a union bound give primitive Fourier coefficients $O(\\sqrt N\\log^{3/2}N)$ in both artificial models. Thus individual GRH-sized bounds cannot determine the final pairing. This construction is not a prime distribution.\n\nDefine $T_j=(C_{j+1}-C_j)/C_j$ whenever $C_j>0$. Nonnegativity gives $-1\\le T_j\\le1$ and $C_k=C_J\\prod_{j=J}^{k-1}(1+T_j)$. Uniform bounds $T_{k-r-1}\\ge-b_r$ with $0\\le b_r<1$ and $\\sum b_r<\\infty$ would give positive limiting lower bound. Absolute summability with total less than 1 of the original signed increments is another, stronger sufficient condition. Neither estimate has been proved for primes.\n\n## 6. Experiment\n\nThe appendix reproduces $C_k=0.6625665357$ at $N=2^{24}$, with 45,746 unordered pairs. Its upper conductor levels $C_{k-r}$ for $r=0,\\ldots,7$ are 0.662567, 0.825642, 0.915934, 0.948851, 0.978158, 0.988742, 0.994775 and 0.997379. This agrees with the model's shape without proving uniform estimates.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-001) · [Next chapter](#GOL-003)\n",
+      "refs": [
+        {
+          "title": "Some problems of Partitio numerorum III",
+          "author": "G. H. Hardy and J. E. Littlewood, 1923",
+          "url": "https://doi.org/10.1007/BF02403921"
+        },
+        {
+          "title": "A singular series average and the zeros of the Riemann zeta-function",
+          "author": "D. A. Goldston and A. I. Suriajaya, 2021",
+          "url": "https://arxiv.org/abs/2007.16099"
+        },
+        {
+          "title": "From Riemann to Goldbach: A Spectral Approach to the Additive Structure of Prime Numbers",
+          "author": "The Thinking Laboratory, MAT-005",
+          "url": "https://salubu.github.io/thinking-laboratory/published.html#MAT-005"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-003",
+      "title": "Möbius Inversion, Vaughan's Identity and Weighted Determinants",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 3,
+      "summary": "Conditional small-divisor main term, Type I power savings and the remaining weighted determinant correlation.",
+      "body": "## 1. Extract the main term\n\nThe identity $\\Lambda=\\mu*\\log$ separates small divisors from large divisors. For this chapter only, take $N=2^k$ and $I_N=(N/3,2N/3)$. Set $R=\\sum_{p\\in I_N}\\log p\\,\\Lambda(N-p)$ over primes. With $D=N^{1/2-\\delta}$,\n\n$$R=A_D+B_D,\\quad A_D=\\sum_{d\\le D}\\mu(d)\\sum_{\\substack{p\\in I_N\\\\p\\equiv N\\bmod d}}\\log p\\log\\frac{N-p}{d}.$$\n\nEven divisors contribute zero. Under GRH, $A_D$ equals\n\n$$\\sum_{\\substack{d\\le D\\\\d\\text{ odd}}}\\frac{\\mu(d)}{\\varphi(d)}\\int_{I_N}\\log\\frac{N-t}{d}\\,dt+O(D\\sqrt N\\log^3N).$$\n\nFor $Q(s)=\\sum_{d\\text{ odd}}\\mu(d)/[\\varphi(d)d^s]$, Euler products give $Q(s)=V(s)/\\zeta(1+s)$ where\n\n$$V(s)=\\frac1{1-2^{-1-s}}\\prod_{p>2}\\frac{1-p^{-s}/(p-1)}{1-p^{-1-s}}.$$\n\nUnder RH, convergence with a power-saving tail follows from Möbius cancellation (or the corresponding Dirichlet convolution). $V(0)=2C_2$ gives $Q(0)=0$, $Q'(0)=2C_2$, hence $A_D=2C_2N/3+o(N)$. This recovers the predicted main term in the central interval. It does not bound $B_D$.\n\nSubstituting $N-p=dm$ gives $B_D=\\sum_{dm\\in I_N,d>D}\\mu(d)\\log m\\,f(N-dm)$, with $f$ the prime-only logarithmic weight. The term $m=1$ is zero. A lower bound $B_D\\ge-0.4N$ would suffice for large dyadic $N$. The hard problem is a joint Möbius–prime cancellation along $N-md$, unlike the unweighted Möbius sum controlled by RH. Lichtman's work on shifted primes (with discussion of Teräväinen's ideas and related joint work) emphasizes averages over shifts, not arbitrary prescribed shifts.\n\n## 2. Remove Type I terms conditionally\n\nReplace $f$ by $\\Lambda$ with an $o(N)$ error from proper prime powers; retain only odd variables, since the reflected original primes are odd. With $D=N^{2/5}$, $U=V=N^{1/20}$, Vaughan's identity reads\n\n$$\\Lambda=\\Lambda_{\\le U}+\\mu_{\\le V}*\\log-\\mu_{\\le V}*\\Lambda_{\\le U}*1+\\mu_{>V}*\\Lambda_{>U}*1.$$\n\nThe first term vanishes on the central interval. For the second, the auxiliary divisor $a\\le V$ gives $d\\equiv N\\bar m\\pmod a$ because $(a,m)=1$ is necessary. For the third the combined divisor is $\\le UV$. Under GRH, the standard twisted Möbius bound $\\sum_{n\\le X}\\mu(n)\\chi(n)\\ll_\\epsilon X^{1/2+\\epsilon}q^\\epsilon$ and partial summation bound the two Type I sums by $VN^{1+\\epsilon}/\\sqrt D$ and $UVN^{1+\\epsilon}/\\sqrt D$, respectively. These are $O(N^{17/20+\\epsilon})$ and $O(N^{9/10+\\epsilon})$. Together with the small-divisor error (including its Möbius tail),\n\n$$R=\\frac{2C_2}{3}N+T_3+O_\\epsilon(N^{9/10+\\epsilon}).$$\n\n## 3. A determinant surface\n\nSet $\\beta(b)=\\sum_{c\\mid b,c>V}\\mu(c)$. The surviving term is\n\n$$T_3=\\sum_{\\substack{dm+ab=N\\\\dm,ab\\in I_N\\\\d>D,a>U,b>V\\\\d,m,a,b\\text{ odd}}}\\mu(d)\\Lambda(a)\\beta(b)\\log m.$$\n\nThe matrix $X=\\begin{pmatrix}m&a\\\\-b&d\\end{pmatrix}$ has determinant $N$. Its entries have gcd 1 because all are odd and their common divisor squared would divide $2^k$. Its Smith normal form is $\\operatorname{diag}(1,N)$, so it lies in the corresponding $SL_2(\\mathbb Z)$ double coset. For general $N$, the Smith form is $\\operatorname{diag}(g,N/g)$ with $g^2\\mid N$, not necessarily primitive. Hecke correspondences and modular inverse estimates suggest a possible geometric organization. They do not automatically control Möbius signs.\n\nFor fixed $m,a$ in the dyadic case, all solutions are $d=d_0+at$, $b=b_0-mt$; one must estimate $\\sum_{t\\in J}\\mu(d_0+at)\\beta(b_0-mt)$. On a block $m\\asymp M$, $a\\asymp A$ there are $O(1+N/(MA))$ candidate values. The long, short and sparse regimes call for different methods. The proposed weighted determinant cancellation conjecture $T_3=O(N^{1-\\eta})$ is open. The next chapters remove the dyadic restriction rather than assert that Hecke equidistribution solves it.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-002) · [Next chapter](#GOL-004)\n",
+      "refs": [
+        {
+          "title": "Averages of the Möbius Function on Shifted Primes",
+          "author": "J. D. Lichtman, 2022",
+          "url": "https://academic.oup.com/qjmath/article/73/2/729/6446139"
+        },
+        {
+          "title": "Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier",
+          "author": "J. D. Lichtman",
+          "url": "https://arxiv.org/abs/2309.08522"
+        },
+        {
+          "title": "A general parity problem obstruction",
+          "author": "T. Tao, 2014",
+          "url": "https://terrytao.wordpress.com/2014/11/21/a-general-parity-problem-obstruction/"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-004",
+      "title": "Arithmetic Filtrations and General Reflection Correlations",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 4,
+      "summary": "A general reflection-compatible arithmetic filtration recovers local densities and isolates the global residual correlation.",
+      "body": "## 1. An arbitrary even integer\n\nLet $I_N=(N/3,2N/3)\\cap\\mathbb Z$, $f_N(n)=\\log n$ for primes, zero otherwise, and $J_Nf(n)=f(N-n)$. Use counting measure on this finite Hilbert space. For any modulus $Q$, let $E_Q$ be conditional expectation on the residue-class partition. Reflection permutes the classes, hence $E_QJ_N=J_NE_Q$. Splitting $f=u_Q+v_Q$, with $u_Q=E_Qf$ and $v_Q=(I-E_Q)f$, gives the exact identity\n\n$$G_{I_N}(N)=\\langle u_Q,J_Nu_Q\\rangle+\\langle v_Q,J_Nv_Q\\rangle.$$\n\nThe cross terms vanish by orthogonality. This holds for every $N$, without conditions on its prime factorization.\n\n## 2. Local arithmetic and the singular series\n\nTake $Q=\\prod_{p\\le y}p$ with $y=(\\log N)/4$. Then $Q=N^{1/4+o(1)}$. GRH and the prime number theorem in arithmetic progressions imply uniformly for reduced residues that $u_Q(n)=(Q/\\varphi(Q))(1+o(1))$, with the relative error bounded by the progression error divided by its main term. Nonreduced classes contain no primes in the central interval for sufficiently large $N$. Chinese remaindering evaluates the local correlation:\n\n$$\\langle u_Q,J_Nu_Q\\rangle=\\frac N3\\mathfrak S(N)(1+o(1)),\\quad \\mathfrak S(N)=2C_2\\prod_{\\substack{p\\mid N\\\\p>2}}\\frac{p-1}{p-2}.$$\n\nIndeed, the local factor is $p(p-\\nu_p(N))/(p-1)^2$, where $\\nu_p(N)=1$ if $p\\mid N$, else 2. The incomplete-period error is negligible because $Q\\ll N^{1/3}$, and the omitted factors tend to 1 uniformly: ordinary prime factors contribute a convergent $O(p^{-2})$ tail; exceptional divisors $p>y$ of $N$ number at most $\\log N/\\log y$, and their total reciprocal mass is $O(1/\\log y)$. The singular series is bounded below by $2C_2$.\n\n## 3. Martingale decomposition\n\nFor a nested sequence $Q_0=1\\mid Q_1\\mid Q_2\\mid\\cdots$ tending eventually to a partition into singletons, define $d_j=(E_{Q_j}-E_{Q_{j-1}})f$. The increments are mutually orthogonal and their spaces are invariant under $J_N$. Consequently\n\n$$G_{I_N}(N)=\\|E_{Q_0}f\\|^2+\\sum_j\\langle d_j,J_Nd_j\\rangle.$$\n\nThe residual correlation $\\mathcal R=\\langle v_Q,J_Nv_Q\\rangle$ is bounded trivially by $\\|v_Q\\|^2\\asymp N\\log N$. A sufficient estimate is $\\mathcal R\\ge-cN$ for $c<2C_2/3$, or $\\mathcal R\\ge-(1-\\epsilon)\\langle u_Q,J_Nu_Q\\rangle$ for an absolute $\\epsilon>0$. These conditions are unproved. They expose the distinction between local congruence statistics and global additive correlation.\n\n## 4. Other arithmetic transformations\n\nReplacing reflection by translation on a suitable extended domain gives prime pairs of a fixed gap; multilinear products describe prime constellations. Translation need not commute with the finite-interval conditional expectation without suitable boundary conventions, so the exact reflection decomposition should not be assumed automatically in other settings. The general theme is correlation of arithmetic functions under transformations.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-003) · [Next chapter](#GOL-005)\n",
+      "refs": [
+        {
+          "title": "Some problems of Partitio numerorum III",
+          "author": "G. H. Hardy and J. E. Littlewood, 1923",
+          "url": "https://doi.org/10.1007/BF02403921"
+        },
+        {
+          "title": "A general parity problem obstruction",
+          "author": "T. Tao, 2014",
+          "url": "https://terrytao.wordpress.com/2014/11/21/a-general-parity-problem-obstruction/"
+        },
+        {
+          "title": "A Conditional Proof of the Goldbach Conjecture",
+          "author": "J. Li and J. Liu, 13 November 2026",
+          "url": "https://mrc.sdu.edu.cn/english/info/1018/1514.htm"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-005",
+      "title": "Low-Lying L-Function Zeros and Directional Spectral Bounds",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 5,
+      "summary": "A parity-resolved explicit formula reduces Goldbach to a one-sided statistic of low Dirichlet L-function zeros.",
+      "body": "## 1. Comparison with Li–Liu\n\nLi and Liu's announced conditional result uses a compact self-adjoint Hilbert–Schmidt operator on a Hardy space and requires extra spectral assumptions. Schematically a weighted count is main term minus a residual quadratic form. A norm bound controls every direction, whereas positivity requires only an upper bound on the discrepancy in the particular test vector. A positive spectral component matters only insofar as that vector overlaps it. A November 2026 formalization by Leiming Fu reports a refutation of their stronger hypothesis R and obstructions to S; this series cites that report rather than independently verifies it. The institutional abstract, not a complete audit of Li–Liu's original manuscript, underpins this comparison.\n\n## 2. Smoothed prime sums\n\nTake a nonzero, nonnegative $w\\in C_c^\\infty((1/3,2/3))$ with $w(t)=w(1-t)$. Define $W(s)=\\int_0^\\infty w(t)t^{s-1}dt$, $I_w=\\int w$, $A_w=\\int w^2$, $B_w=\\int w(t)^2\\log t\\,dt$. For $P_N(\\chi)=\\sum_n\\Lambda(n)\\chi(n)w(n/N)$ let\n\n$$G_w^*(N)=\\sum_{\\substack{n+m=N\\\\(nm,N)=1}}\\Lambda(n)\\Lambda(m)w(n/N)^2.$$\n\nOrthogonality and Parseval give\n\n$$G_w^*(N)=D_w(N)-\\frac2{\\varphi(N)}\\sum_{\\chi(-1)=-1}|P_N(\\chi)|^2,$$\n\nwhere $D_w=\\sum_{(n,N)=1}\\Lambda(n)^2w(n/N)^2$. The prime number theorem (with sufficient error) gives $D_w/N=A_w\\log N+B_w+o(1)$. Omitted prime powers and the finitely many prime divisors of $N$ contribute $o(N)$.\n\n## 3. Explicit formula\n\nUnder GRH, for each nonprincipal character with primitive inducing character $\\chi^*$, put\n\n$$Z_N(\\chi)=\\sum_{\\gamma_{\\chi^*}}W(1/2+i\\gamma_{\\chi^*})e^{i\\gamma_{\\chi^*}\\log N}.$$\n\nThe smoothed explicit formula is $P_N(\\chi)=-\\sqrt N Z_N(\\chi)+O_w(\\log N)$, with the error accounting for omitted Euler factors and trivial zeros. All odd characters are nonprincipal. Rapid decay of $W$ and standard zero counting yield $|Z_N|=O_w(\\log N)$ and justify\n\n$$\\frac{G_w^*(N)}N=A_w\\log N+B_w-\\mathcal Z_w(N)+o(1),\\qquad \\mathcal Z_w(N)=\\frac2{\\varphi(N)}\\sum_{\\chi\\text{ odd}}|Z_N(\\chi)|^2.$$\n\nA positive uniform gap $\\mathcal Z_w\\le A_w\\log N+B_w-\\delta$ would imply Goldbach for every sufficiently large even integer. The stronger Hardy–Littlewood prediction is $\\mathcal Z_w=A_w\\log N+B_w-A_w\\mathfrak S(N)+o(1)$ (assuming the requisite absolute error). The prime-power terms are $o(N)$, so the conclusion concerns genuine primes.\n\nThe zero sums can be truncated at $|\\gamma|\\le(\\log N)^2$ with $o(1)$ normalized second-moment error. Expanding the squared modulus exposes the weighted phase $e^{i(\\gamma-\\gamma')\\log N}$ in a parity-resolved pair statistic. This requires more than knowing the real parts of the zeros. It motivates quantum chaos and ratios of L-functions.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-004) · [Next chapter](#GOL-006)\n",
+      "refs": [
+        {
+          "title": "A Conditional Proof of the Goldbach Conjecture",
+          "author": "J. Li and J. Liu, 13 November 2026",
+          "url": "https://mrc.sdu.edu.cn/english/info/1018/1514.htm"
+        },
+        {
+          "title": "The Li–Liu spectral hypotheses in Lean (reported refutation and obstructions)",
+          "author": "Leiming Fu, November 2026",
+          "url": "https://github.com/RaymondVoldemortFu/li-liu-spectral-hypotheses-lean"
+        },
+        {
+          "title": "Landau’s problems through ratios of L-functions",
+          "author": "H. Gou, V. Y. Wang and M. W. Xu, November 2026",
+          "url": "https://arxiv.org/abs/2611.18825"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-006",
+      "title": "Quantum Chaos, Fermionic Structure Factors and Model Gaps",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 6,
+      "summary": "A free-fermion model yields a positive spectral gap; transferring the model to actual zeros requires arithmetic corrections.",
+      "body": "## 1. The physics connection\n\nThe Hilbert–Pólya programme seeks a self-adjoint Hamiltonian whose spectrum encodes zeta-zero ordinates. Montgomery's pair-correlation theory and Dyson's observation relate the local statistics of zeros to random Hermitian matrices; Bogomolny and Keating develop the semiclassical connection. Self-adjointness alone would not prove Goldbach: the missing input is a correlation estimate.\n\nFor a stationary sine-kernel determinantal point process (the one-dimensional free-fermion model),\n\n$$K_\\rho(x,y)=\\frac{\\sin(\\pi\\rho(x-y))}{\\pi(x-y)},\\qquad g_2(r)=1-\\left(\\frac{\\sin(\\pi\\rho r)}{\\pi\\rho r}\\right)^2.$$\n\nThe exchange hole suppresses nearby pairs. With angular-frequency Fourier convention $\\widehat g(\\omega)=\\int g(E)e^{-i\\omega E}dE$, the structure factor is $S_\\rho(\\omega)=\\min(\\rho,|\\omega|/(2\\pi))$, and the variance of a linear statistic is\n\n$$\\operatorname{Var}\\sum_jg(E_j)=\\frac1{2\\pi}\\int |\\widehat g(\\omega)|^2S_\\rho(\\omega)d\\omega.$$\n\nFor complex $g$, variance means mean squared modulus after centering. This is a theorem for the model, not an assertion about L-functions.\n\n## 2. Applying the model to the zero observable\n\nChoose $\\rho_q=(\\log q)/(2\\pi)$ for primitive conductor $q>1$ and $g_N(E)=W(1/2+iE)e^{iE\\log N}$. By Mellin inversion, $g_N(E)=\\int w(t)t^{-1/2}e^{iE\\log(Nt)}dt$. Its mean is zero in the stationary model when the support stays away from $Nt=1$. The variance formula gives the exact model prediction\n\n$$V(N,q)=\\int w(t)^2\\min\\{\\log q,\\log(Nt)\\}\\,dt.$$\n\nThe model deficit relative to the diagonal statistic is\n\n$$\\Delta(N,q)=\\int w(t)^2\\left(\\log\\frac{Nt}{q}\\right)_+dt.$$\n\nFor even $N>4$, the fraction of odd characters induced from modulus $N/2$ is $\\varphi(N/2)/\\varphi(N)\\ge1/2$ (both moduli have equally many even and odd characters for $N/2>2$). Their conductors are at most $N/2$. Therefore the averaged model gap is at least\n\n$$c_w=\\frac12\\int_{1/2}^{2/3}w(t)^2\\log(2t)\\,dt>0.$$\n\nIf $\\mathcal E_w$ is the actual zero statistic minus the averaged model variance, the conditional identity $G_w^*/N=\\Delta_w^{model}-\\mathcal E_w+o(1)$ yields a sufficient one-sided criterion $\\limsup\\mathcal E_w<c_w$. This transfer has not been proved. For $N=2p$ with $p$ prime, the odd conductors are $p$, and the model gap is at most $A_w\\log(4/3)$, while Hardy–Littlewood predicts $2C_2A_w$. Thus the universal model omits substantial arithmetic corrections.\n\n## 3. Green's functions and spectral determinant ratios\n\nFor a finite Hamiltonian, $d\\log\\det(zI-H)/dz=\\operatorname{Tr}(zI-H)^{-1}$. Ratios of spectral determinants generate resolvent correlations, analogously to ratios of Dirichlet L-functions. In infinite-dimensional settings such determinants require regularization. Supersymmetric integration and semiclassical trace formulas are possible sources of techniques, not established transfers to primes.\n\nGou, Wang and Xu's *Landau's problems through ratios of L-functions* (November 2026) derives conditional asymptotics for Goldbach, twin primes and the other classical Landau problems under specified ratios hypotheses and RH/GRH inputs. It also gives function-field results under stated finite-field conditions. The paper offers an actual analytic bridge, far stronger than assuming sine-kernel universality alone.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-005) · [Next chapter](#GOL-007)\n",
+      "refs": [
+        {
+          "title": "Random matrix theory and the Riemann zeros II: n-point correlations",
+          "author": "E. B. Bogomolny and J. P. Keating, 1996",
+          "url": "https://doi.org/10.1088/0951-7715/9/4/006"
+        },
+        {
+          "title": "Landau’s problems through ratios of L-functions",
+          "author": "H. Gou, V. Y. Wang and M. W. Xu, November 2026",
+          "url": "https://arxiv.org/abs/2611.18825"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-007",
+      "title": "Spectral Symmetry Breaking and Arithmetic Generating Functions",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 7,
+      "summary": "Signed spectral polarization, failure of parity-blind models, gamma-factor corrections and L-function ratio kernels.",
+      "body": "## 1. Signed polarization\n\nRetain the smoothed definitions of Chapter V. Separating the principal character gives\n\n$$\\mathcal P_w(N)=\\frac1{N\\varphi(N)}\\sum_{\\chi\\ne\\chi_0}\\chi(-1)|P_N(\\chi)|^2,$$\n\n$$\\frac{G_w^*(N)}N=\\frac N{\\varphi(N)}I_w^2+\\mathcal P_w(N)+o(1).$$\n\nUnder GRH, $\\mathcal P_w=\\varphi(N)^{-1}\\sum_{\\chi\\ne\\chi_0}\\chi(-1)|Z_N(\\chi)|^2+o(1)$. Common spectral contributions cancel between sectors. A sufficient condition is $\\liminf\\mathcal P_w\\ge0$, although a negative lower bound strictly greater than $-2I_w^2$ also suffices.\n\n## 2. A parity-blind model cannot give the correct mean\n\nLet $M_\\pm(q)$ count primitive characters of conductor $q$ by parity. All characters are induced from primitive conductors dividing $q$; Möbius inversion of the signed character count yields\n\n$$M_+(q)-M_-(q)=\\mu(q)+\\mathbf1_{2\\mid q}\\mu(q/2).$$\n\nA model variance $O(\\log N)$ depending only on conductor has signed average $O(\\tau(N)\\log N/\\varphi(N))=o(1)$. Actual arithmetic disagrees on average. By PNT in the two prime variables and a Riemann sum over $X<N\\le2X$ even,\n\n$$\\frac2X\\sum_{N\\text{ even}}\\frac{G_w^*(N)}N\\longrightarrow 2A_w.$$\n\nLikewise the mean of $N/\\varphi(N)$ on these even integers tends to $K=2\\prod_{p>2}(1+1/[p(p-1)])$. Thus the unconditional limiting mean of $\\mathcal P_w$ is $2A_w-KI_w^2$. Because $I_w^2\\le A_w/3$ and $K\\le2\\sqrt e$, this is at least $(2-2\\sqrt e/3)A_w>0$. The coprime restriction discards only negligible pairs in this average. The average cannot rule out individual negative excursions.\n\n## 3. The archimedean correction\n\nFor primitive conductor $q$ and parity $a\\in\\{0,1\\}$, the completed L-function uses $\\Gamma((s+a)/2)$. Define its smooth background zero density\n\n$$\\rho_{q,a}(t)=\\frac1{2\\pi}\\left(\\log\\frac q\\pi+\\Re\\psi\\left(\\frac{1/2+a+it}{2}\\right)\\right).$$\n\nThe digamma reflection formula implies\n\n$$\\rho_{q,1}(t)-\\rho_{q,0}(t)=\\frac1{2\\cosh(\\pi t)}.$$\n\nIts integral over the real line equals $1/2$. This identifies a precise parity-dependent one-point correction, not a theorem about the two-point zero statistic. A physical analogy is different spectral boundary conditions.\n\n## 4. Generating functions\n\nDefine the parity-inserted ratio average\n\n$$\\mathcal Q_N(u,v;s,t)=\\frac1{\\varphi(N)}\\sum_{\\chi\\ne\\chi_0}\\chi(-1)\\frac{L(s+u,\\chi)L(t+v,\\bar\\chi)}{L(s,\\chi)L(t,\\bar\\chi)}.$$\n\nIts mixed derivative at $u=v=0$ is $\\mathcal K_N(s,t)=\\varphi(N)^{-1}\\sum_{\\chi\\ne\\chi_0}\\chi(-1)(L'/L)(s,\\chi)(L'/L)(t,\\bar\\chi)$. Under GRH shift the Mellin contours to $\\sigma_N=1/2+1/\\log N$. Then\n\n$$\\mathcal P_w(N)=\\frac{e^2}{4\\pi^2}\\int_{\\mathbb R^2}W(\\sigma_N+iu)W(\\sigma_N+iv)e^{i(u+v)\\log N}\\mathcal K_N(\\sigma_N+iu,\\sigma_N+iv)\\,du\\,dv.$$\n\nThis is the arithmetic analogue of a two-point Green's function with parity insertion. The recent ratios approach recovers parity information from untwisted ratios via functional equations and suitably chosen Mellin weights. Our target is a one-sided bound on the integrated kernel, not necessarily a full ratios asymptotic.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-006) · [Next chapter](#GOL-008)\n",
+      "refs": [
+        {
+          "title": "Landau’s problems through ratios of L-functions",
+          "author": "H. Gou, V. Y. Wang and M. W. Xu, November 2026",
+          "url": "https://arxiv.org/abs/2611.18825"
+        },
+        {
+          "title": "Random matrix theory and the Riemann zeros II: n-point correlations",
+          "author": "E. B. Bogomolny and J. P. Keating, 1996",
+          "url": "https://doi.org/10.1088/0951-7715/9/4/006"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-008",
+      "title": "Functional-Equation Symmetry and Arithmetic Susceptibility",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 8,
+      "summary": "A fixed spectral probe extracts character parity; conductor concentration and linear response isolate a susceptibility estimate.",
+      "body": "## 1. A Ward-identity analogue\n\nFor $D_\\chi(s)=L'(s,\\chi)/L(s,\\chi)$ of a primitive nonprincipal character, the completed functional equation yields\n\n$$D_\\chi(s)+D_{\\bar\\chi}(1-s)=-A_{q,a}(s),$$\n\n$$A_{q,a}(s)=\\log(q/\\pi)+\\frac12\\psi((s+a)/2)+\\frac12\\psi((1-s+a)/2).$$\n\nThe reflection identity gives $A_{q,1}-A_{q,0}=\\pi/\\sin(\\pi s)$. For $\\bar A_q=(A_{q,0}+A_{q,1})/2$,\n\n$$\\chi(-1)=\\frac{2\\sin(\\pi s)}\\pi[D_\\chi(s)+D_{\\bar\\chi}(1-s)+\\bar A_q(s)].$$\n\nAt $s=3/4$ the centered response takes exactly the two values $\\pm\\pi/\\sqrt2$; GRH ensures no nontrivial zero at $1/4$ or $3/4$. The fixed probe avoids a large imaginary-height parity extraction coefficient. Inserting it into the second moment generates a third-order correlation, so this is not automatically an easier estimate.\n\n## 2. Concentration of primitive conductors\n\nChoose a character modulo $N$ uniformly. Its primitive conductor $Q=\\prod p^{e_p}$ divides $N=\\prod p^{k_p}$. Independent local deficits $D_p=k_p-e_p$ satisfy $\\Pr(D_p\\ge j)=\\varphi(p^{k_p-j})/\\varphi(p^{k_p})\\le2p^{-j}$. Hence, for $0<\\alpha\\le1/2$,\n\n$$\\mathbb E[(N/Q)^\\alpha]\\le\\exp\\left(C\\alpha\\sum_{p\\mid N}\\frac{\\log p}{p^{1-\\alpha}}\\right).$$\n\nTake $\\alpha=1/\\log\\log N$. Split the sum at $(\\log N)^2$: below it, $p^\\alpha\\le e^2$ and Mertens' estimate bounds the sum by $O(\\log\\log N)$; above it use $\\sum_{p\\mid N}\\log p\\le\\log N$ and monotonicity of $p^{\\alpha-1}$. The expectation is bounded. Markov's inequality yields, for fixed $B>0$,\n\n$$\\Pr(N/Q>e^{B(\\log\\log N)^2})\\ll_B(\\log N)^{-B}.$$\n\nWith the GRH energy bound $Y_N(\\chi)=|P_N(\\chi)|^2/N\\ll_w\\log^4N$ for nonprincipal characters, conductors below $Q_N=N e^{-6(\\log\\log N)^2}$ contribute $o(1)$ to the signed average. This holds for arbitrary moduli; it does not make the number of characters small.\n\n## 3. Linear response and the susceptibility criterion\n\nFor a primitive-conductor ensemble let $\\sigma_\\chi=\\chi(-1)$ and introduce the field $h$:\n\n$$\\langle Y_N\\rangle_{q,h}=\\frac{\\sum_{\\chi\\bmod q}^*e^{h\\sigma_\\chi}Y_N(\\chi)}{\\sum_{\\chi\\bmod q}^*e^{h\\sigma_\\chi}}.$$\n\nWhen the ensemble is nonempty, define $\\mathcal X_N(q)=\\operatorname{Cov}_q^*(\\sigma_\\chi,Y_N)=\\partial_h\\langle Y_N\\rangle_{q,h}|_{h=0}$. This is the finite-ensemble response identity, analogous to a spin susceptibility but with distinct energy observable. It has no automatic positivity sign. The primitive parity imbalance is at most two, and the discrepancy from imprimitive Euler factors is $o(1)$ after normalization. Therefore under GRH\n\n$$\\frac{G_w^*(N)}N=\\frac N{\\varphi(N)}I_w^2+\\sum_{\\substack{q\\mid N\\\\q\\ge Q_N}}\\frac{\\varphi^*(q)}{\\varphi(N)}\\mathcal X_N(q)+o(1).$$\n\nA uniform lower limit for the weighted susceptibility greater than $-2I_w^2$ would suffice. The unresolved covariance is the same arithmetic correlation seen through a statistical-mechanical lens.\n\n## 4. A geometric comparison\n\nReflection positivity, supersymmetric ratios and cohomological trace formulas are potential avenues, not established inequalities in this setting. Function-field prime-pair results use Frobenius, cohomology and equidistribution; integer Dirichlet L-functions lack a known directly analogous geometric realization adequate for this argument. Extracting a transferable correlation theorem is a research task.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-007) · [Next chapter](#GOL-009)\n",
+      "refs": [
+        {
+          "title": "Landau’s problems through ratios of L-functions",
+          "author": "H. Gou, V. Y. Wang and M. W. Xu, November 2026",
+          "url": "https://arxiv.org/abs/2611.18825"
+        },
+        {
+          "title": "Lean formalization of RH and Dirichlet GRH",
+          "author": "Lean community, November 2026",
+          "url": "https://github.com/leanprover-community/riemann-hypothesis"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-009",
+      "title": "Euclidean Lattices, Periodic Obstacles and Goldbach Slices",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 9,
+      "summary": "Prime lattice points, periodic divisibility obstacles and quantitative non-covering up to modest sieve thresholds.",
+      "body": "## 1. The prime lattice\n\nLet $\\mathcal P=\\mathbb P\\times\\mathbb P\\subset\\mathbb Z^2$. Goldbach asks whether $L_N=\\{(x,y):x+y=N\\}$ intersects $\\mathcal P$ for every even $N\\ge4$. Orthogonal coordinates $u=(x+y)/\\sqrt2$, $v=(x-y)/\\sqrt2$ turn this into a question of nonempty vertical sections. For $N=24$ the prime pairs are $(5,19),(7,17),(11,13)$ and their reflections. This includes the central pair omitted by the first exploratory diagram. Rowlett and collaborators study a different geometrical approach through crystallographic groups.\n\n## 2. Periodic obstacles\n\nDivisibility by $p$ removes the two families $x=kp$ and $y=kp$; their intersections with $L_N$ are the residue classes $x\\equiv0,N\\bmod p$. To avoid deleting a prime equal to the divisor, restrict to central coordinates greater than the sieve cutoff. Put $P(z)=\\prod_{p\\le z}p$, $S(N,z)=\\#\\{n\\in I_N:(n(N-n),P(z))=1\\}$ and $\\nu_p(N)=1$ if $p\\mid N$, else 2. Inclusion-exclusion and the Chinese remainder theorem give\n\n$$S(N,z)=|I_N|\\prod_{p\\le z}(1-\\nu_p(N)/p)+O(3^{\\pi(z)}).$$\n\nEach error is bounded by the number of chosen residue classes. For even $N$ the product is $\\gg(\\log z)^{-2}$. With $z=c\\log N\\log\\log N$, $c<1/\\log3$, the error is $N^{c\\log3+o(1)}$, so $S\\gg N/(\\log\\log N)^2$. This is an elementary non-covering theorem for rough coordinates, not primality.\n\n## 3. Impose one prime coordinate\n\nUnder GRH, let $T(N,z)=\\sum_{p\\in I_N,(N-p,P(z))=1}\\log p$ over primes. For $z$ below the central interval, prime progression estimates and inclusion-exclusion give\n\n$$T(N,z)=|I_N|\\prod_{\\substack{\\ell\\le z\\\\\\ell\\nmid N}}\\left(1-\\frac1{\\ell-1}\\right)+O(2^{\\pi(z)}\\sqrt N\\log^3N).$$\n\nThe count is unchanged by divisors of $N$ among the small primes because a reduced prime coordinate cannot be zero modulo them. For $z=(\\log N\\log\\log N)/2$, the error is negligible and $T\\gg N/\\log z$. Uniform lower bounds at much larger $z$ encounter the sieve parity barrier.\n\n## 4. Quadratic and multiplicative geometry\n\nFor $n\\in I_N$, roughness up to $N^{1/3}$ implies at most two prime factors; roughness up to $\\sqrt N$ implies primality. Writing $a=N/2-x$, $b=N/2+x$ gives $ab=N^2/4-x^2$. Goldbach is equivalent to finding an integral $x$ with $a,b>1$ and $\\Omega(N^2/4-x^2)=2$. This is a semiprime value problem for a reducible quadratic polynomial. The obstruction is not an ordinary convex-body lattice problem: congruence classes may cover a long finite interval despite positive periodic density. The next chapter quantifies composite survivors via the hyperbolic factorization surface.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-008) · [Next chapter](#GOL-010)\n",
+      "refs": [
+        {
+          "title": "Crystallographic Groups, Strictly Tessellating Polytopes, and Analytic Eigenfunctions",
+          "author": "J. Rowlett, M. Blom, H. Nordell, O. Thim and J. Vahnberg, 2021",
+          "url": "https://doi.org/10.1080/00029890.2021.1890498"
+        },
+        {
+          "title": "A general parity problem obstruction",
+          "author": "T. Tao, 2014",
+          "url": "https://terrytao.wordpress.com/2014/11/21/a-general-parity-problem-obstruction/"
+        },
+        {
+          "title": "Open question: The parity problem in sieve theory",
+          "author": "T. Tao, 2007",
+          "url": "https://terrytao.wordpress.com/2007/06/05/open-question-the-parity-problem-in-sieve-theory/"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-010",
+      "title": "Hyperbolic Factorization and Geometric Compression",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 10,
+      "summary": "The balanced-semiprime region compresses near the square-root boundary; upper bounds do not supply the missing survivor lower bound.",
+      "body": "## 1. Unique composite coordinates\n\nFix $0<\\epsilon<1/6$ and $z=N^{1/2-\\epsilon}$. For the set $\\mathcal S_\\epsilon(N)$ of primes $p\\in I_N$ such that all prime factors of $N-p$ exceed $z$, every complement is prime or semiprime because $z^3>N$. Each semiprime has a unique representation $uv$ with $z<u\\le v$ prime, including squares. For sufficiently large $N$,\n\n$$|\\mathcal S_\\epsilon(N)|=G_c(N)+C_\\epsilon(N),$$\n\nwhere $G_c$ counts ordered central prime pairs and $C_\\epsilon$ counts triples with $p+uv=N$, $N/3<uv<2N/3$. The points $(u,v)$ lie between two hyperbolas and above the diagonal. Their logarithmic coordinates $\\log u/\\log N,\\log v/\\log N$ lie within a strip of width $2\\epsilon+O(1/\\log N)$ about equality, and $|\\log u-\\log v|/\\log N\\le2\\epsilon$.\n\n## 2. Slice-wise upper sieve\n\nFor fixed prime $u$, $v$ and $N-uv$ must both be prime. The interval length is at most $N/(3u)$. If $u\\mid N$, there are no such central prime solutions for sufficiently large $N$. Otherwise the two-linear-form singular series is $\\mathfrak S(N)(u-1)/(u-2)$. A uniform Selberg upper-bound sieve on an enclosing interval of length comparable to $N/u$ gives\n\n$$\\#\\{v:v,N-uv\\text{ prime in the region}\\}\\ll\\mathfrak S(N)\\frac{N}{u\\log^2(N/u)}.$$\n\nThe sieve can use a fixed small power of $N/u$; all candidate primes exceed that cutoff. This yields a constant independent of $N$ and the small positive $\\epsilon$. Summing over $z<u\\le\\sqrt N$ prime and using Mertens' formula,\n\n$$\\sum_{z<u\\le\\sqrt N}\\frac1u=\\log\\frac1{1-2\\epsilon}+O(1/\\log N).$$\n\nTherefore the geometric compression estimate is\n\n$$C_\\epsilon(N)\\ll\\left(\\epsilon+\\frac1{\\log N}\\right)\\frac{\\mathfrak S(N)N}{\\log^2N}.$$\n\nThis is an unconditional upper bound based on established sieve machinery. The factorization region has small reciprocal-prime mass as $\\epsilon\\downarrow0$; its Euclidean area alone would not supply the arithmetic bound.\n\n## 3. What would suffice\n\nA lower bound $|\\mathcal S_\\epsilon(N)|\\ge c\\mathfrak S(N)N/\\log^2N$, with $c>0$ independent of sufficiently small $\\epsilon$, would imply $G_c>0$ by choosing $\\epsilon$ sufficiently small. GRH alone does not furnish such a lower bound near the square-root cutoff. Chen's theorem and advances of Lichtman on distribution beyond the square-root barrier are relevant but do not immediately imply it.\n\n## 4. Recomputed experiment\n\n| N | Ordered prime pairs | Composite survivors, ε=.10 | ε=.05 | ε=.02 |\n|---:|---:|---:|---:|---:|\n| 100,000 | 514 | 138 | 41 | 0 |\n| 100,002 | 878 | 262 | 64 | 0 |\n| 1,000,000 | 3,386 | 1,000 | 307 | 5 |\n| 1,000,002 | 5,130 | 1,498 | 479 | 17 |\n\nThese counts were independently recomputed for the editorial package. The research question is whether reflected primes can concentrate on balanced semiprimes in the absence of prime complements. The next chapter avoids the need to sieve so close to $\\sqrt N$ by isolating primality through polynomial filters, but it must estimate new observables.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-009) · [Next chapter](#GOL-011)\n",
+      "refs": [
+        {
+          "title": "Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier",
+          "author": "J. D. Lichtman",
+          "url": "https://arxiv.org/abs/2309.08522"
+        },
+        {
+          "title": "A general parity problem obstruction",
+          "author": "T. Tao, 2014",
+          "url": "https://terrytao.wordpress.com/2014/11/21/a-general-parity-problem-obstruction/"
+        },
+        {
+          "title": "Some problems of Partitio numerorum III",
+          "author": "G. H. Hardy and J. E. Littlewood, 1923",
+          "url": "https://doi.org/10.1007/BF02403921"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-011",
+      "title": "Spectral Factorization Geometry: A Finite Moment Certificate",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 11,
+      "summary": "Factorization simplices, isolated prime eigenvalues, Chebyshev filters and positive moment-matrix certificates.",
+      "body": "## 1. A geometric space for integer factorizations\n\nFor $n=\\prod_{j=1}^rp_j>1$, repetitions included, put $t_j=\\log p_j/\\log n$. The vector $(t_1,\\ldots,t_r)$ lies in the open simplex $\\Delta^{r-1}$ up to permutation. The integer 13 has vector $(1)$, while 49 has $(1/2,1/2)$. Primes occupy dimension zero. This is a geometric encoding of known multiplicative structure, not a new way to factor an integer.\n\nTake $0<a<1/2$ fixed and let $\\mathcal A_a(N)$ consist of primes $p\\in I_N$ for which every factor of $n=N-p$ exceeds $N^a$. Let $S_a=|\\mathcal A_a|$. For a composite complement all $t_j$ lie in $[a,1-a]$; a prime has its sole coordinate 1. This follows because $n<N$ and at least one other factor exceeds $N^a$. For sufficiently large $N$, all central prime complements satisfy roughness. The point 1 is spectrally isolated.\n\n## 2. A factorization operator and filter\n\nDefine $H_n=\\operatorname{diag}(t_1,\\ldots,t_r)$ and $\\psi_n=(\\sqrt{t_1},\\ldots,\\sqrt{t_r})^T$. Then $\\|\\psi_n\\|=1$ and $\\mathbf1_{\\mathbb P}(n)=\\langle\\psi_n,\\mathbf1_{\\{1\\}}(H_n)\\psi_n\\rangle$. For the Chebyshev polynomial $T_k$, define\n\n$$F_{k,a}(t)=\\left[\\frac{T_k((2t-1)/(1-2a))}{T_k(1/(1-2a))}\\right]^2,\\quad \\varepsilon_{k,a}=\\operatorname{sech}^2\\left(k\\operatorname{arcosh}\\frac1{1-2a}\\right).$$\n\nThe filter has value 1 at the prime spectral point and lies in $[0,\\varepsilon_{k,a}]$ on the composite interval. Its error decays exponentially with degree. With $B_{k,a}=\\sum_{p\\in\\mathcal A_a}\\langle\\psi_n,F_{k,a}(H_n)\\psi_n\\rangle$,\n\n$$G_c\\le B_{k,a}\\le G_c+\\varepsilon_{k,a}(S_a-G_c).$$\n\nThus the spectral separation theorem is\n\n$$\\boxed{\\frac{B_{k,a}-\\varepsilon_{k,a}S_a}{1-\\varepsilon_{k,a}}\\le G_c\\le B_{k,a}.}$$\n\nThe theorem is unconditional. A strict excess of $B_{k,a}$ over $\\varepsilon_{k,a}S_a$ is a prime certificate. Its analytical value depends on obtaining $B_{k,a}$ without already knowing the factorizations.\n\n## 3. The moment problem\n\nDefine the positive measure\n\n$$\\mu_{N,a}=\\sum_{p\\in\\mathcal A_a(N)}\\sum_{j=1}^{\\Omega(N-p)}t_j\\delta_{t_j},\\qquad M_j=\\int t^j\\,d\\mu_{N,a}.$$\n\nIts total mass is $M_0=S_a$, its atom at 1 equals $G_c$, and $B_{k,a}$ is a linear combination of $M_0,\\ldots,M_{2k}$. For $a=1/10,k=2$,\n\n$$F_{2,1/10}(t)=\\left(1-\\frac{100}{17}t(1-t)\\right)^2.$$\n\nThe explicit sufficient condition is\n\n$$M_0-\\frac{200}{17}(M_1-M_2)+\\frac{10000}{289}(M_2-2M_3+M_4)>\\frac{64}{289}M_0.$$\n\nThis is a finite-dimensional moment inequality; it does not follow from the moment definitions alone.\n\n## 4. The localizing-matrix certificate\n\nLet $g_a(t)=(t-a)(t-1+a)$, nonpositive on $[a,1-a]$ and positive at 1. Define the symmetric matrix\n\n$$L^{(r)}_{ij}=M_{i+j+2}-M_{i+j+1}+a(1-a)M_{i+j},\\qquad 0\\le i,j\\le r.$$\n\nFor $v\\in\\mathbb R^{r+1}$, $v^TL^{(r)}v=\\int g_a(t)(\\sum_jv_jt^j)^2d\\mu_{N,a}$. Thus $L^{(r)}$ is negative semidefinite if there is no atom at 1. In general it is a negative semidefinite matrix plus the rank-one term $a(1-a)G_c\\mathbf1\\mathbf1^T$. It can have at most one strictly positive eigenvalue. Consequently\n\n$$\\lambda_{\\max}(L^{(r)})>0\\ \\Longrightarrow\\ G_c>0.$$\n\nThese are standard moment/localizing-matrix ideas applied to the proposed arithmetic geometry. A finite matrix of exact moments is a certificate, not an independently computable primality test.\n\n## 5. Analytical access and the remaining barrier\n\nThe moments can be written as divisor sums:\n\n$$M_j=\\sum_{p\\in\\mathcal A_a}\\sum_{\\ell^e\\parallel N-p}e\\left(\\frac{\\log\\ell}{\\log(N-p)}\\right)^{j+1}.$$\n\nWriting $e=\\sum_{b\\ge1}\\mathbf1_{\\ell^b\\mid N-p}$ expresses them through arithmetic progressions $p\\equiv N\\pmod{\\ell^b}$. For small divisors GRH can supply estimates, but large divisors and the roughness restriction remain hard. In particular the prime atom itself sits at a large divisor. A proof must estimate the filter or localizing matrix with errors smaller than its positivity margin; simply computing the moments from factorizations cannot solve the conjecture. The proposed discipline, *Spectral Factorization Geometry*, is a provisional name rather than a claim of a new established field.\n\n## 6. Numerical demonstration\n\nAt $N=1,000,000$, $a=0.1$, $S_a=12,720$ and $G_c=3,386$. The degree 2, 4, 6, 8 and 10 filters give rounded-down lower bounds 0, 1,890, 3,069, 3,314 and 3,368. For the other sample integers the degree-10 bounds are 512, 873 and 5,087 at $100,000$, $100,002$ and $1,000,002$, respectively. These are floating-point demonstrations with known factorizations, not independently interval-certified counts. The exact inequalities above give the rigorous statement.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-010) · [Next chapter](#GOL-012)\n",
+      "refs": [
+        {
+          "title": "A general parity problem obstruction",
+          "author": "T. Tao, 2014",
+          "url": "https://terrytao.wordpress.com/2014/11/21/a-general-parity-problem-obstruction/"
+        },
+        {
+          "title": "Open question: The parity problem in sieve theory",
+          "author": "T. Tao, 2007",
+          "url": "https://terrytao.wordpress.com/2007/06/05/open-question-the-parity-problem-in-sieve-theory/"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
+      "id": "GOL-012",
+      "title": "Computational Appendix, Editorial Audit and Research Roadmap",
+      "discipline": "Mathematics",
+      "format": "Research notebook",
+      "series": "Towards Goldbach — Quantum Arithmetic",
+      "goldbachChapter": 12,
+      "summary": "Recomputed numerical results, qualifications, source notes and a concrete agenda for independent mathematical progress.",
+      "body": "## 1. Reproducible computations\n\nThe accompanying [Python script `experiments.py`](https://github.com/salubu/thinking-laboratory/blob/main/goldbach/experiments.py) uses a sieve of Eratosthenes and NumPy. It computes prime-only weighted conductor correlations by residue aggregation, integer counts of unordered dyadic pairs, the finite model profile $L_r$, composite survivors and factorization moments. Run `python experiments.py --max-k 24` from the package directory; NumPy is required and the maximum test can use several hundred MB of RAM. Use `--max-k 20` for a smaller test. Running the script generates the CSV results. The original MAT-005 experiment through 200,000 remains documented in the existing journal article.\n\n| k | C_k(2^k) |\n|---:|---:|\n| 8 | 0.719072 |\n| 12 | 0.663819 |\n| 16 | 0.672136 |\n| 20 | 0.663405 |\n| 22 | 0.658359 |\n| 24 | 0.662567 |\n\nThe finite model satisfies $2^r(1-L_r)\\to(\\log2)/2\\approx0.346574$. It can be evaluated independently of actual primes. The CSVs preserve the full computed precision rather than relying on charts. The central example tables in Chapters X and XI were recomputed rather than copied blindly. None of the experiments establishes a uniform asymptotic theorem.\n\n## 2. Mathematical audit and qualifications\n\n| Topic | Status |\n|---|---|\n| Reflection and character identities | Exact finite-dimensional identities |\n| Dyadic profile monotonicity and asymptotic | Proven for the arithmetic model, conditional identification with actual primes |\n| Small-divisor and Type I estimates | Under RH/Dirichlet GRH, in the stated dyadic setting |\n| Weighted determinant cancellation | Open |\n| General filtration main term | Under GRH |\n| Smoothed zero moment formula | Under GRH |\n| Sine-kernel model gap | Theorem for idealized model only |\n| Mean signed polarization | Unconditional average, not pointwise |\n| Functional-equation and response identities | Exact where defined |\n| Conductor localization | Unconditional concentration; GRH for energy truncation |\n| Geometric non-covering | Unconditional for two rough coordinates; GRH for one prime |\n| Composite compression | Upper-bound sieve estimate |\n| Chebyshev and localizing-matrix tests | Exact certificates from factorization moments |\n| Uniform pointwise moment lower bound | Open |\n\nCorrections made in this edition: the $N=24$ lattice example includes $(11,13)$ and its reflection; the prime-only coprime count excludes diagonal/noncoprime pairs; model profiles and continuous Mellin obstructions are not asserted for actual prime correlations; the artificial Fourier construction requires bounded coarse masses; the Smith form changes for nonprimitive matrices at general $N$; all finite-field and ratios results are described with their hypotheses; the original Li–Liu full proof was not independently audited. Primitive-conductor ensembles with no characters are omitted. The November 2026 RH/GRH formalization reports are separated from the hypotheses used in our own derivations. The proof of positivity for all sufficiently large $N$ is not the same as a proof for every even $N$: an effective threshold and finite verification would also be necessary.\n\n## 3. A genuinely useful next mathematical task\n\nStudy the interval moment cone for measures supported on $[a,1-a]$, together with an isolated possible atom at 1. The localizing matrix gives a separation certificate. Optimize its polynomial test direction under a realistic uncertainty model for the first moments. Derive bounds on how large a perturbation the certificate can tolerate. These are independent mathematical questions and can be studied without asserting that Goldbach is already solved.\n\nThen seek uniform estimates for the first five moments that do not assume prime-pair statistics: separate small prime powers (progression estimates), medium divisor ranges (bilinear estimates), and large factors (factor switching). Test whether the resulting error intervals can exclude the composite-only moment cone. If they cannot, identify the exact missing arithmetic information rather than relabel it as a new theorem. Compare with the known parity obstruction, using artificial sequences that preserve available congruence data.\n\nParallel approaches: analyze the parity-sensitive ratio integral instead of the full operator norm; investigate transfer of geometric cohomological correlations from function fields; seek weighted Hecke or modular hyperbola cancellation that controls signed multiplicative functions. Each approach must supply a pointwise arithmetic estimate, not merely a model, average, or equivalent reformulation.\n\n## 4. Editorial statement\n\nThis research notebook is exploratory, AI-assisted mathematical development based on the ongoing discussion. The proposed synthesis has not been established as original, peer-reviewed or formally verified. The current result is an organized programme of identities, conditional reductions, model theorems, numerical experiments and open problems, not a proof of Goldbach.\n\n\n[Series overview](#GOL-000) · [Previous chapter](#GOL-011)\n",
+      "refs": [
+        {
+          "title": "From Riemann to Goldbach: A Spectral Approach to the Additive Structure of Prime Numbers",
+          "author": "The Thinking Laboratory, MAT-005",
+          "url": "https://salubu.github.io/thinking-laboratory/published.html#MAT-005"
+        },
+        {
+          "title": "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4 × 10^18",
+          "author": "T. Oliveira e Silva, S. Herzog and S. Pardi, 2014",
+          "url": "https://doi.org/10.1090/S0025-5718-2013-02787-1"
+        },
+        {
+          "title": "Lean formalization of RH and Dirichlet GRH",
+          "author": "Lean community, November 2026",
+          "url": "https://github.com/leanprover-community/riemann-hypothesis"
+        },
+        {
+          "title": "Landau’s problems through ratios of L-functions",
+          "author": "H. Gou, V. Y. Wang and M. W. Xu, November 2026",
+          "url": "https://arxiv.org/abs/2611.18825"
+        },
+        {
+          "title": "A Conditional Proof of the Goldbach Conjecture",
+          "author": "J. Li and J. Liu, 13 November 2026",
+          "url": "https://mrc.sdu.edu.cn/english/info/1018/1514.htm"
+        },
+        {
+          "title": "A general parity problem obstruction",
+          "author": "T. Tao, 2014",
+          "url": "https://terrytao.wordpress.com/2014/11/21/a-general-parity-problem-obstruction/"
+        }
+      ],
+      "publishedAt": "2026-12-01T11:21:00+01:00"
+    },
+    {
       "id": "MAT-005",
       "title": "From Riemann to Goldbach: A Spectral Approach to the Additive Structure of Prime Numbers",
       "discipline": "Mathematics",

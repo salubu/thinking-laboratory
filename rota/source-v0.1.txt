@@ -1,0 +1,346 @@
+TOWARD ROTA'S BASIS CONJECTURE — archival text extraction, version 0.1
+
+Source: Rotas_Basis_Conjecture_Living_Manuscript_v0.1.docx
+This is the recovered manuscript text, not the original DOCX file. Page markers, figure captions and bibliography are retained. The extraction may misplace mathematical symbols and table cells; use the edited web chapters for mathematical reading. Embedded figure images are not included.
+
+<PARSED TEXT FOR PAGE: 1 / 9>
+ROTA’S BASIS CONJECTURE · LIVING MANUSCRIPT
+1
+Rota’s Basis Conjecture
+From Linear Algebra to Matroid Structure
+Salech Alhasov
+Living research manuscript · Version 0.1 · 22 July 2026
+Abstract. Rota’s Basis Conjecture predicts that n bases of a rank-n matroid can be
+rearranged into n disjoint transversal bases. Its statement is elementary, but it sits at the
+intersection of linear algebra, matroid theory, Latin-square phenomena, matroid
+intersection, and probabilistic combinatorics. This living manuscript develops the vector￾space and abstract-matroid viewpoints in parallel. It records the historical origin of the
+problem, introduces the definitions needed to move safely between the two settings,
+proves several elementary structural results, and isolates a sequence of concrete
+subproblems intended to guide further work.
+Keywords. matroid, transversal basis, rainbow basis, basis exchange, Rado’s theorem, 
+Latin squares
+1. Historical origin of the problem
+Rota’s Basis Conjecture was posed by Gian-Carlo Rota in 1989 and first appeared in print
+as Conjecture 4 in the 1994 paper of Rosa Huang and Gian-Carlo Rota on Latin squares and
+straightening coefficients [2]. The problem asks for a global rearrangement of several local
+bases. Every row of the input is already perfectly independent; the challenge is to
+redistribute the elements so that independence also holds in every column.
+This innocent-looking rearrangement problem quickly connected to several established
+themes in combinatorics. In representable matroids it is related to determinant identities and
+the Alon–Tarsi theory of even and odd Latin squares. In abstract matroids it belongs to the
+theory of exchange, matroid intersection, and decomposition into common independent sets.
+The conjecture was proved for strongly base-orderable matroids by Wild [3], linked to a
+colorful determinantal identity by Onn [4], and proved for paving matroids by Geelen and
+Humphries [5].
+The problem became the subject of Polymath 12 in 2017, emphasizing its suitability for a
+mixture of structural, algebraic, probabilistic, and computational methods [8]. Subsequent
+work moved the quantitative frontier from a sublinear number of disjoint transversal bases
+to roughly half of all required bases, then to asymptotically all of them. The 2025 theorem of
+Montgomery and Sauermann guarantees (1-o(1))n disjoint full transversal bases [12]. The
+exact last o(n) columns remain the essential difficulty.
+<PARSED TEXT FOR PAGE: 2 / 9>
+ROTA’S BASIS CONJECTURE · LIVING MANUSCRIPT
+2
+2. Gian-Carlo Rota: the central figure
+Gian-Carlo Rota (1932–1999) was an Italian-born American mathematician and
+philosopher. He completed his undergraduate education at Princeton and his doctorate at
+Yale under Jacob T. Schwartz. Rota began as a functional analyst and later became one of the
+principal architects of modern algebraic combinatorics. Most of his career was spent at the
+Massachusetts Institute of Technology, where he held appointments connecting applied
+mathematics and philosophy [1].
+Rota’s influence was not limited to individual theorems. He promoted the view that
+combinatorics should possess organizing structures comparable to those of algebra and
+analysis. His work on Möbius inversion, incidence algebras, matroids, umbral calculus, and
+enumerative theory helped turn combinatorics from a collection of clever arguments into a
+coherent mathematical discipline. The basis conjecture bears this characteristic style: a finite
+rearrangement problem whose real content concerns structural compatibility.
+For this manuscript, Rota’s role is more than historical. His work suggests a
+methodological principle: when a combinatorial statement resists direct construction, search
+for the algebraic or order-theoretic structure governing all admissible constructions. In the
+present problem, those governing structures include rank submodularity, closure, exchange
+graphs, partition matroids, determinant polynomials, and lattices of tight sets.
+3. The original problem
+3.1 The vector-space formulation
+Conjecture 3.1 (vector-space form). Let V be an n-dimensional vector space over a field K.
+For each i in {1,…,n}, let B(i)=(v(i,1),…,v(i,n)) be a basis of V. Then there exist permutations
+π(1),…,π(n) of {1,…,n} such that, for every column j,
+T(j) = {v(1,π(1)(j)), v(2,π(2)(j)), …, v(n,π(n)(j))}
+is a basis of V. Equivalently, each row may be permuted so that every column of the resulting
+n by n array is linearly independent.
+3.2 The matroid formulation
+Conjecture 3.2 (matroid form). Let M be a matroid of rank n, and let B(1),…,B(n) be n bases
+of M. Then their labelled occurrences can be partitioned into n disjoint bases T(1),…,T(n) such
+that
+|T(j) ∩ B(i)| = 1 for every i,j in {1,…,n}.
+<PARSED TEXT FOR PAGE: 3 / 9>
+ROTA’S BASIS CONJECTURE · LIVING MANUSCRIPT
+3
+A set T(j) satisfying the displayed colour condition is called a transversal or rainbow set. If
+it is also a basis, it is a transversal basis or rainbow basis. The adjective rainbow refers to
+colouring every element according to the input basis B(i) from which it came.
+3.3 Why labelled occurrences are necessary
+Different input bases may contain the same underlying vector or matroid element. For
+bookkeeping, each occurrence is replaced by a distinct labelled parallel copy. Thus the rows
+become disjoint as sets, while two copies of the same original element remain dependent.
+This convention preserves every independence question relevant to the conjecture and
+permits us to write U=B(1) ··· B(n). ⊔ ⊔
+3.4 A first example
+Suppose every row is a labelled copy of the same vector basis (e(1),…,e(n)). Arrange the
+rows cyclically, placing in position (i,j) the basis vector whose index is congruent to i+j
+modulo n. Every column then contains one copy of each basis vector and is therefore a basis.
+This elementary construction is a cyclic Latin square. It already signals the relationship
+between the conjecture and Latin-square phenomena: the combinatorial pattern distributes
+labels, while linear independence certifies the columns.
+4. Definitions and structural language
+4.1 Matroids, rank, and bases
+Definition 4.1. A matroid is a pair M=(E, ), where E is a finite ground set and is a family of 𝓘 𝓘
+subsets called independent sets, satisfying: the empty set is independent; every subset of an
+independent set is independent; and whenever I,J are independent with |I|<|J|, some e J I ∈ −
+makes I {e} independent. ∪
+Definition 4.2. A basis is a maximal independent set. All bases of a matroid have the same
+cardinality; this common cardinality is the rank r(M). For X E, the rank r(X) is the largest ⊆
+size of an independent subset of X.
+The rank function is monotone and submodular: for all X,Y E, ⊆
+r(X) + r(Y) ≥ r(X ∪ Y) + r(X ∩ Y).
+Submodularity is the discrete analogue of diminishing returns. It is also the engine
+behind uncrossing arguments: two competing rank obstructions can often be replaced by
+their union and intersection.
+4.2 Circuits, closure, and hyperplanes
+Definition 4.3. A circuit is a minimal dependent set. If B is a basis and x B, then B {x} ∉ ∪
+contains a unique circuit C(B,x), called the fundamental circuit of x with respect to B.
+<PARSED TEXT FOR PAGE: 4 / 9>
+ROTA’S BASIS CONJECTURE · LIVING MANUSCRIPT
+4
+Definition 4.4. The closure of X is cl(X)={e E : r(X {e})=r(X)}. A flat is a set F satisfying ∈ ∪
+cl(F)=F. A hyperplane is a flat of rank r(M) 1. In a vector matroid, closure is ordinary linear −
+span, and a hyperplane is a codimension-one subspace, together with the represented
+elements lying in it.
+4.3 Representable matroids
+Definition 4.5. A matroid is representable over a field K if its elements can be labelled by
+vectors over K so that a subset is matroid-independent exactly when the corresponding
+vectors are linearly independent.
+Every vector-space instance of Rota’s conjecture therefore defines a representable￾matroid instance. The abstract conjecture is stronger because it assumes only the
+independence axioms, not determinants, coordinates, or a field. We will move between the
+two spheres deliberately: linear algebra provides intuition and algebraic tools, while matroid
+theory reveals which parts of an argument depend only on independence.
+4.4 Partition matroids and common bases
+On U=B(1) ··· B(n), define a partition matroid P by declaring X independent whenever it ⊔ ⊔
+contains at most one element of every B(i). A transversal basis is exactly a common basis of
+the original matroid M and the partition matroid P. Hence Rota’s conjecture asks whether U
+can be coloured with n colours so that every colour class is independent in both M and P.
+This reformulation isolates the global tension. The original rows already partition U into n
+bases of M. Arbitrary columns already partition U into n bases of P. The conjecture demands
+one partition that works for both matroids simultaneously.
+4.5 Rado’s theorem
+Theorem 4.6 (Rado). Let A(1),…,A(m) be subsets of a matroid M. For an index set I contained
+in {1,…,m}, write A(I) for the union of the sets A(i) indexed by I. There exist representatives
+a(i) in A(i) such that {a(1),…,a(m)} is independent if and only if
+r(A(I)) ≥ |I| for every I⊆{1,…,m}.
+Rado’s theorem is the matroidal form of Hall’s marriage theorem. It gives an exact rank￾based certificate for the existence of a rainbow independent set and will be our basic
+diagnostic tool at every stage of a partial decomposition.
+5. Elementary results that expose the obstruction
+5.1 One transversal basis always exists
+Proposition 5.1. Every instance of Rota’s Basis Conjecture contains at least one transversal
+basis.
+<PARSED TEXT FOR PAGE: 5 / 9>
+ROTA’S BASIS CONJECTURE · LIVING MANUSCRIPT
+5
+Proof. Apply Rado’s theorem to B(1),…,B(n). If I is nonempty, the union of the rows B(i)
+indexed by I contains a complete basis and therefore has rank n, which is at least |I|. Thus
+independent representatives t(i) in B(i) exist. Their set has n elements in a rank-n matroid
+and is consequently a basis. □
+The proof explains both the simplicity and the limitation of the first step. Initially every
+nonempty family of rows contains an entire basis, so Rado’s inequalities have enormous
+slack. After one transversal is removed, no residual row is a basis, and this automatic
+argument disappears.
+5.2 Why an arbitrary first choice may fail
+Let M be represented in K². Take B(1)={e(1),e(2)} and B(2)={e(1)+e(2),e′(2)}, where e′(2) is a
+labelled copy parallel to e(2). The transversal {e(1),e(1)+e(2)} is a basis, but its complement
+{e(2),e′(2)} is dependent. A complete decomposition nevertheless exists:
+{e(1),e′(2)} and {e(2),e(1)+e(2)}.
+The essential issue is therefore extendability. We must choose a rainbow basis whose
+removal does not create a rank defect in the remaining coloured sets.
+5.3 Two disjoint transversal bases
+Proposition 5.2. If n 2, every Rota instance contains two disjoint transversal bases. ≥
+Proof. Choose a transversal basis T={t(1),…,t(n)}, with t(i) in B(i), by Proposition 5.1, and put
+R(i)=B(i) {t(i)}. For an index set I contained in [n], write R[I] for the union of the residual −
+rows indexed by I. Each R(i) is independent of size n 1. If the union of all residual rows has −
+rank n, then Rado’s condition holds for the residual family: a proper family of rows contains
+an R(i) of rank n 1, while the union of all rows has rank n. Hence a second transversal basis −
+exists.
+It remains to repair the case in which the union of all residual rows has rank n 1. Let H −
+be its closure. Then H is a hyperplane, each R(i) spans H, and every t(i) lies outside H because
+R(i) together with t(i) is the basis B(i). We claim that some same-row exchange T′=T {t(i)}+{y}, −
+with y in R(i), remains a basis. Otherwise, for every i, all elements of R(i) would lie in cl(T−
+{t(i)}). Since both cl(R(i))=H and cl(T {t(i)}) are hyperplanes, they would be equal. Choosing −
+distinct indices i and j would then place t(j) in T {t(i)} and therefore in H, contradicting t(j) −
+outside H.
+After the exchange, the new remainder contains t(i) outside H and still contains an
+unchanged R(j) spanning H for some j distinct from i. It therefore has rank n. The first case
+and Rado’s theorem now supply a second transversal basis. □
+For n=2, the two bases exhaust all four labelled elements. Thus Proposition 5.2 proves the
+full conjecture in rank two. More importantly, the argument exhibits a model repair move:
+<PARSED TEXT FOR PAGE: 6 / 9>
+ROTA’S BASIS CONJECTURE · LIVING MANUSCRIPT
+6
+identify the unique possible rank obstruction, then exchange within one colour while
+preserving the already constructed basis.
+5.4 The large-obstruction principle
+Proposition 5.3. Suppose k disjoint transversal bases have been removed, and let R(i) be the
+remaining elements of row B(i). Then only families of more than n k rows can obstruct the −
+existence of the next transversal basis.
+Proof. Each R(i) is an independent subset of B(i) of size n k. Hence every nonempty union −
+R[I] has rank at least n k. If |I| is at most n k, Rado’s inequality is automatic. Therefore a − −
+failure can occur only when |I| is greater than n k. − □
+After one chosen column, only the union of all n rows can fail Rado’s test; this is precisely
+why the hyperplane repair in Proposition 5.2 works. After two columns, only sets of n 1 or n −
+rows can fail. After three columns, the possible obstructions have sizes n 2, n 1, or n. The − −
+obstruction family grows from the top downward.
+5.5 Uncrossing tight row sets
+Definition 5.4. For residual rows R(1),…,R(n), let R[I] be the union of the rows R(i) indexed by
+I and put f(I)=r(R[I]). Assuming f(I) is at least |I| for all I, call I tight when f(I)=|I|.
+Lemma 5.5 (uncrossing). If A and B are tight, then A B and A B are tight. ∪ ∩
+Proof. Rank submodularity and the Rado inequalities give
+|A|+|B| = f(A)+f(B) ≥ f(A∪B)+f(A∩B) ≥ |A∪B|+|A∩B| = |A|+|B|.
+Every inequality is therefore an equality. □
+This lemma says that dangerous sets are structured rather than arbitrary. Inclusion￾minimal nonempty tight sets are disjoint, while arbitrary tight sets form a lattice under union
+and intersection. A plausible attack on the conjecture is to design exchanges that improve a
+lexicographically ordered profile of these tight sets until no obstruction remains.
+6. Current landscape
+The following table records the landmarks most relevant to the direction of this
+manuscript. It is not intended as a complete bibliography. The exact conjecture remains open
+in general.
+Milestone Scope Strategic significance
+Wild (1994) Strongly base-orderable matroids A powerful exchange bijection is sufficient.
+Geelen–Humphries 
+(2006) All paving matroids Sparse small circuits suppress local 
+dependence.
+<PARSED TEXT FOR PAGE: 7 / 9>
+ROTA’S BASIS CONJECTURE · LIVING MANUSCRIPT
+7
+Milestone Scope Strategic significance
+Polymath 12 (2017) Cover by at most 2n 2 transversal −
+bases
+Recasts the problem as common￾independent-set colouring.
+Bucić–Kwan–
+Pokrovskiy–Sudakov 
+(2020)
+(1/2 o(1))n disjoint transversal bases −
+First linear-size packing for general 
+matroids.
+Pokrovskiy 
+(2020/2025)
+n o(n) near-full rainbow independent −
+sets
+Shows the obstruction occupies only a 
+vanishing fraction.
+Kirchweger–
+Scheucher–Szeider 
+(2022)
+All matroids of rank 4; special rank-5 
+cases
+Certified computation tests the exact 
+frontier.
+Montgomery–
+Sauermann (2025) (1 o(1))n disjoint full transversal bases −
+Asymptotically resolves the packing 
+problem.
+Arndt–Moseley–
+Pruhs–Swamy–Zlatin 
+(2026)
+Randomized asymptotic colouring 
+algorithm
+Begins to make the asymptotic theory 
+constructive.
+Table 1. Selected progress on Rota’s Basis Conjecture.
+The 2025 theorem is especially informative for strategy. It shows that local or medium￾scale obstructions cannot consume a positive fraction of the columns. Any exact proof must
+understand the final sparse residue, where probabilistic averaging becomes weak and rank
+defects are highly correlated. This suggests a division of labour: asymptotic methods
+construct a large packing, while a structural completion theorem repairs the remaining
+exceptional configuration.
+7. Research programme
+7.1 Immediate target: the third transversal basis
+After two transversal bases are removed, every residual row has n 2 independent −
+elements. By Proposition 5.3, a third transversal can fail to exist only because of a rank defect
+on a set of n 1 rows or on all n rows. The next concrete task is to classify these two −
+obstruction types and determine which same-row exchanges among the first two bases can
+remove them without creating a new defect elsewhere.
+7.2 Exchange graphs
+Given a current family of rainbow bases, construct a directed graph whose vertices are
+labelled elements and whose arcs encode exchanges preserving the basis property.
+Alternating paths in this graph may permit a sequence of colour-preserving swaps analogous
+to augmenting paths in matching theory. The principal question is whether every residual
+<PARSED TEXT FOR PAGE: 8 / 9>
+ROTA’S BASIS CONJECTURE · LIVING MANUSCRIPT
+8
+rank defect creates an augmenting path or a canonical certificate explaining why the present
+partial decomposition is locally maximal.
+7.3 Tight-set potentials
+For a partial decomposition, record the ranks f(I)=r(R[I]), ordered first by the size of I and
+then by rank deficit. An exchange strategy could choose a decomposition maximizing this
+profile lexicographically. The uncrossing lemma should then force maximal tight sets into a
+restricted configuration. A successful proof would show that any remaining obstruction
+admits an exchange that improves the profile, contradicting maximality.
+7.4 Crossing between the two spheres
+In the representable case, dependence can be measured by determinants, Plücker
+coordinates, and polynomial identities. In the abstract case, the same phenomena appear as
+circuits, closure, and rank inequalities. We will repeatedly ask two questions: which linear￾algebraic proof steps use only matroid axioms, and which genuinely use the field?
+Conversely, can an abstract tight-set configuration be encoded by a determinant polynomial
+whose nonvanishing would force the desired rearrangement?
+7.5 Computational laboratory
+Small computations should not merely verify the conjecture. Their main purpose will be
+to falsify overly optimistic lemmas and expose minimal counterexamples to particular
+greedy or exchange rules. Natural test classes include binary and ternary representable
+matroids, graphic matroids, sparse-paving matroids, and randomly generated vector
+configurations. Each experiment should record the residual tight sets and the exchanges
+available at a locally optimal arrangement.
+8. Open questions for the manuscript
+1. Can the two-basis repair proof be reformulated entirely as an augmenting-path 
+argument, in a form that generalizes to three bases?
+2. After two bases are removed, what are the possible intersections of distinct tight sets 
+of n 1 rows? −
+3. Does lexicographic maximality of residual ranks force the maximal tight sets to be 
+laminar or to possess a common hyperplane structure?
+4. Which representable-matroid cases admit a direct determinant proof independent of 
+the Alon–Tarsi conjecture?
+5. Can the asymptotic packing theorem be supplemented by a deterministic completion 
+lemma under a quantitative rank-slack hypothesis?
+<PARSED TEXT FOR PAGE: 9 / 9>
+ROTA’S BASIS CONJECTURE · LIVING MANUSCRIPT
+9
+9. Working conventions and version log
+Convention. Unless stated otherwise, all matroids are finite and have rank n. Input bases are
+treated as disjoint sets of labelled occurrences. The notation r denotes the matroid rank
+function, cl denotes closure, and [n] denotes {1,…,n}.
+Version 0.1 — 22 July 2026. Established the historical and definitional framework; stated
+both forms of the conjecture; introduced the matroid-intersection viewpoint; proved the
+existence of one and two disjoint transversal bases; formulated the large-obstruction
+principle and tight-set uncrossing lemma; and set the next target at the three-basis stage.
+References
+[1] MIT News, ‘MIT professor Gian-Carlo Rota, mathematician and philosopher, is dead at 66,’ 22 April 1999. 
+MIT News
+[2] R. Huang and G.-C. Rota, ‘On the relations of various conjectures on Latin squares and straightening 
+coefficients,’ Discrete Mathematics 128 (1994), 225–236. doi:10.1016/0012-365X(94)90114-7
+[3] M. Wild, ‘On Rota’s problem about n bases in a rank n matroid,’ Advances in Mathematics 108 (1994), 
+336–345. doi:10.1006/aima.1994.1077
+[4] S. Onn, ‘A colorful determinantal identity, a conjecture of Rota, and Latin squares,’ American 
+Mathematical Monthly 104 (1997), 156–159. doi:10.2307/2974985
+[5] J. Geelen and P. J. Humphries, ‘Rota’s Basis Conjecture for paving matroids,’ SIAM Journal on Discrete 
+Mathematics 20 (2006), 1042–1045. doi:10.1137/060655596
+[6] J. Geelen and K. Webb, ‘On Rota’s Basis Conjecture,’ SIAM Journal on Discrete Mathematics 21 (2007), 802–
+804. doi:10.1137/060666494
+[7] D. G. Glynn, ‘The conjectures of Alon–Tarsi and Rota in dimension prime minus one,’ SIAM Journal on 
+Discrete Mathematics 24 (2010), 394–399. doi:10.1137/080732968
+[8] Polymath 12, ‘Rota’s Basis Conjecture,’ collaborative project, 2017. Polymath project archive
+[9] M. Bucić, M. Kwan, A. Pokrovskiy, and B. Sudakov, ‘Halfway to Rota’s Basis Conjecture,’ International 
+Mathematics Research Notices (2020). doi:10.1093/imrn/rnaa004
+[10] A. Pokrovskiy, ‘Rota’s Basis Conjecture holds asymptotically,’ arXiv:2008.06045; Proceedings of the 
+American Mathematical Society 153 (2025). arXiv:2008.06045
+[11] M. Kirchweger, M. Scheucher, and S. Szeider, ‘A SAT Attack on Rota’s Basis Conjecture,’ LIPIcs SAT 236 
+(2022), Article 4. doi:10.4230/LIPIcs.SAT.2022.4
+[12] R. Montgomery and L. Sauermann, ‘Asymptotically-tight packing and covering with transversal bases in 
+Rota’s Basis Conjecture,’ arXiv:2508.05601 (2025). arXiv:2508.05601
+[13] S. Arndt, B. Moseley, K. Pruhs, C. Swamy, and M. Zlatin, ‘Approximation Algorithms for Matroid￾Intersection Coloring with Applications to Rota’s Basis Conjecture,’ arXiv:2604.03735 (2026). 
+arXiv:2604.03735
+[14] J. Oxley, Matroid Theory, 2nd ed., Oxford University Press, 2011. 
+doi:10.1093/acprof:oso/9780198566946.001.0001
